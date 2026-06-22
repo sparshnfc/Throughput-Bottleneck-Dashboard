@@ -1,0 +1,244 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Throughput & Bottleneck Dashboard — K Girdharlal International</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- UPLOAD SCREEN -->
+<div id="upload-screen">
+  <div class="up-logo">💎</div>
+  <div class="up-title">Throughput & Bottleneck Dashboard</div>
+  <div class="up-sub">K Girdharlal International · Upload files to begin · Data saves automatically</div>
+  <div class="up-cards">
+    <div class="up-card" id="uc-fp">
+      <div class="icon">📋</div>
+      <h3>Final Planning Done</h3>
+      <p>Last 7 days of planning data (CSV or Excel)</p>
+      <button onclick="document.getElementById('f-fp').click()">Choose File</button>
+      <input type="file" id="f-fp" accept=".csv,.xlsx,.xls" onchange="upFile('fp',this)">
+      <span class="uc-fn" id="fn-fp"></span>
+    </div>
+    <div class="up-card" id="uc-cs">
+      <div class="icon">📦</div>
+      <h3>Current Stock</h3>
+      <p>Today's live stock snapshot from ERP (Excel)</p>
+      <button onclick="document.getElementById('f-cs').click()">Choose File</button>
+      <input type="file" id="f-cs" accept=".xlsx,.xls" onchange="upFile('cs',this)">
+      <span class="uc-fn" id="fn-cs"></span>
+    </div>
+    <div class="up-card" id="uc-cap">
+      <div class="icon">⚙️</div>
+      <div class="uc-opt">Optional</div>
+      <h3>Dept Capacity File</h3>
+      <p>Seq No · Dept Name · Capacity · Extra Buffer</p>
+      <button onclick="document.getElementById('f-cap').click()">Choose File</button>
+      <input type="file" id="f-cap" accept=".xlsx,.xls,.csv" onchange="upFile('cap',this)">
+      <span class="uc-fn" id="fn-cap"></span>
+    </div>
+  </div>
+  <button class="run-btn" id="run-btn" onclick="runFirst()">▶ Run Dashboard</button>
+</div>
+
+<!-- TOP NAV -->
+<div id="top-nav">
+  <div class="nav-l">
+    <span class="nav-diamond">💎</span>
+    <span class="nav-title">Throughput & Bottleneck Dashboard</span>
+    <span class="nav-sub">K Girdharlal International</span>
+  </div>
+  <div class="nav-r">
+    <span id="nav-meta"></span>
+    <div class="folder-wrap">
+      <button class="n-btn" onclick="toggleFolder(event)">📁 Files ▾</button>
+      <div id="folder-popup">
+        <div class="fp-row">
+          <div class="fp-item">
+            <span class="fp-lbl">Final Planning</span>
+            <div class="fp-sub">Add yesterday's new stones (merges)</div>
+            <div style="display:flex;align-items:center;gap:5px">
+              <button class="fp-btn" onclick="document.getElementById('upd-fp').click()">📋 Choose</button>
+              <span class="fp-name" id="upd-fp-n">—</span>
+            </div>
+            <span class="fp-saved" id="upd-fp-info"></span>
+            <span class="fp-clear" onclick="clearAllData()">⚠ Clear all & reset</span>
+            <input type="file" id="upd-fp" accept=".csv,.xlsx,.xls" onchange="updFile('fp',this)">
+          </div>
+          <div class="fp-item">
+            <span class="fp-lbl">Current Stock</span>
+            <div class="fp-sub">Replace with today's ERP export</div>
+            <div style="display:flex;align-items:center;gap:5px">
+              <button class="fp-btn" onclick="document.getElementById('upd-cs').click()">📦 Choose</button>
+              <span class="fp-name" id="upd-cs-n">—</span>
+            </div>
+            <input type="file" id="upd-cs" accept=".xlsx,.xls" onchange="updFile('cs',this)">
+          </div>
+          <div class="fp-item">
+            <span class="fp-lbl">Dept Capacity</span>
+            <div class="fp-sub">Seq · Dept · Cap · Buffer</div>
+            <div style="display:flex;align-items:center;gap:5px">
+              <button class="fp-btn" onclick="document.getElementById('upd-cap').click()">⚙️ Choose</button>
+              <span class="fp-name" id="upd-cap-n">—</span>
+            </div>
+            <span class="fp-saved" id="upd-cap-info"></span>
+            <input type="file" id="upd-cap" accept=".xlsx,.xls,.csv" onchange="updFile('cap',this)">
+          </div>
+          <div class="fp-item">
+            <span class="fp-lbl" style="color:#7c3aed">Worker Skill Matrix</span>
+            <div class="fp-sub">Upload once — re-upload only when skills change</div>
+            <div style="display:flex;align-items:center;gap:5px">
+              <button class="fp-btn" style="border-color:rgba(124,58,237,0.3);color:#7c3aed" onclick="document.getElementById('upd-skill').click()">📊 Choose</button>
+              <span class="fp-name" id="upd-skill-n">—</span>
+            </div>
+            <span class="fp-saved" id="upd-skill-info"></span>
+            <input type="file" id="upd-skill" accept=".xlsx,.xls,.csv" onchange="updSkill(this)">
+          </div>
+          <div class="fp-item">
+            <span class="fp-lbl" style="color:#0f766e">Worker Attendance</span>
+            <div class="fp-sub">Daily file · Worker Code · Present = Y</div>
+            <div style="display:flex;align-items:center;gap:5px">
+              <button class="fp-btn" style="border-color:rgba(15,118,110,0.3);color:#0f766e" onclick="document.getElementById('upd-att').click()">✅ Choose</button>
+              <span class="fp-name" id="upd-att-n">—</span>
+            </div>
+            <span class="fp-saved" id="upd-att-info"></span>
+            <input type="file" id="upd-att" accept=".xlsx,.xls,.csv" onchange="updAttendance(this)">
+          </div>
+        </div>
+        <button class="fp-run" onclick="closeFolderPopup();buildDash()">▶ Rerun Dashboard</button>
+      </div>
+    </div>
+    <button class="n-btn" id="view-mode-btn" onclick="toggleViewMode()">🎬 View Mode</button>
+    <button class="n-btn gold" onclick="buildDash()">▶ Rerun</button>
+  </div>
+</div>
+<div id="view-page-indicator">View 1 / 4</div>
+
+<!-- MAIN APP -->
+<div id="app">
+  <!-- Compact header: duplicate large title removed; navbar already contains the dashboard title -->
+  <div class="dash-hdr compact-hdr">
+    <div style="display:none"><div id="dash-date"></div></div>
+    <div class="dh-right">
+      <span class="live-dot"></span>&nbsp;<span id="refresh-t"></span>
+    </div>
+  </div>
+
+  <!-- KPI Strip - 8 cards in one row -->
+  <div class="kpi-strip" id="kpi-strip"></div>
+  <div id="refresh-strip"><span class="live-dot"></span><span id="last-refresh-inline">Last Refresh: —</span></div>
+
+  <!-- Alert Banner -->
+  <div id="alert-wrap"></div>
+
+  <!-- 1. Pipeline full width Chart.js bar+line -->
+  <div id="view-page-1" class="view-page" style="margin-bottom:10px">
+    <div class="card">
+      <div class="card-h">
+        <span class="card-t">1. Pipeline Load — All Departments</span>
+        <span class="status-legend" title="Status color legend">
+          <span class="item"><span class="status-dot normal"></span>Normal</span>
+          <span class="item"><span class="status-dot above"></span>Above Cap</span>
+          <span class="item"><span class="status-dot over"></span>Overstock</span>
+        </span>
+      </div>
+      <div style="padding:12px 16px 24px 16px;position:relative;height:430px">
+        <canvas id="ch-pipeline"></canvas>
+      </div>
+    </div>
+  </div>
+
+  
+  
+  
+  <!-- 1.A 2D View -->
+  <div id="view-page-1A" class="view-page">
+    <div class="card" style="height:100%; min-height:calc(100vh - 80px); display:flex; flex-direction:column; overflow:hidden;">
+      <div class="card-h">
+        <span class="card-t">2. Virtual Factory - Department Summary</span>
+      </div>
+      <div style="flex:1; position:relative; overflow-x:auto; overflow-y:hidden; -webkit-overflow-scrolling:touch;">
+        <div class="board-2d" id="board-2d">
+          <div class="vf-large-header" style="position:absolute; top: 2px; left: 50%; transform: translateX(-50%); font-size: 22px; font-weight: 900; color: #0f172a; letter-spacing: 1px; z-index: 10; text-transform: uppercase; text-shadow: 0 2px 10px rgba(255,255,255,0.8);">Virtual Factory - Department Summary</div>
+          <svg class="paths-2d" id="paths-2d"></svg>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+
+
+
+  <!-- 3A/3B. Graphical Stage Flow + Priority Stones -->
+  <div id="view-page-2" class="stage-priority-row view-page page2-graphical">
+    <div class="card stage-flow-card">
+      <div class="card-h">
+        <span class="card-t">3A. Stage-Level Performance</span>
+        <span class="stage-legend-inline">
+          <span><i class="dot normal"></i>Normal</span>
+          <span><i class="dot warn"></i>Monitor</span>
+          <span><i class="dot over"></i>Bottleneck</span>
+        </span>
+      </div>
+      <div id="stage-flow-wrap" class="stage-flow-wrap"></div>
+      <div style="display:none"><table class="tbl" id="stage-tbl"></table></div>
+    </div>
+    <div class="card priority-graphic-card">
+      <div class="card-h">
+        <span class="card-t">3B. Top Priority Stones <span style="font-weight:600;color:#374151">(Top 10)</span></span>
+        <span class="card-s">Highest value first · sort by size/value/days · click row for department</span>
+      </div>
+      <div id="top-stones-wrap" class="priority-graphic-wrap"></div>
+    </div>
+  </div>
+
+  <!-- 4/5/6. Aging, Shape Wise, Size Wise on one row for wide screens -->
+  <div id="view-page-4" class="view-page">
+  <div id="page4-exec-strip" class="page4-exec-strip"></div>
+  <div class="row g3 page4-row" style="margin-bottom:10px">
+    <div class="card page4-card page4-aging-card">
+      <div class="card-h">
+        <span class="card-t">4. WIP Aging — Department Level</span>
+        <span class="card-s">Avg days = total days ÷ total stones · sorted high → low</span>
+      </div>
+      <div class="card-b" id="aging-wrap"></div>
+    </div>
+    <div class="card page4-card page4-shape-card">
+      <div class="card-h">
+        <span class="card-t">5. Expected Split — Shape Wise</span>
+        <span class="card-s">Incoming stones from Final Planning</span>
+      </div>
+      <div class="card-b" id="shape-wrap" style="padding:8px 10px;min-height:320px;overflow:auto"></div>
+    </div>
+    <div class="card page4-card page4-size-card">
+      <div class="card-h">
+        <span class="card-t">6. Size Wise Expected Incoming</span>
+        <span class="card-s">Round/Fancy split by size bucket</span>
+      </div>
+      <div style="overflow-x:auto" id="sz-tbl-wrap"></div>
+    </div>
+  </div>
+  </div>
+
+  <!-- Worker Skill Section removed from main dashboard; skill data is still used inside department popup. -->
+
+
+</div>
+
+<!-- Popup -->
+<div id="pop-overlay" onclick="if(event.target===this)closePop()">
+  <div id="pop-box">
+    <div class="pop-h"><h3 id="pop-title">Department Detail</h3><button class="pop-close" onclick="closePop()">✕</button></div>
+    <div class="pop-b" id="pop-body"></div>
+  </div>
+</div>
+
+
+<script src="script.js"></script>
+</body>
+</html>

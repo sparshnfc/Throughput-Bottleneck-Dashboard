@@ -1,0 +1,4270 @@
+﻿/* ─── RESET ──────────────────────────────────────────────────────────── */
+*{box-sizing:border-box;margin:0;padding:0;color:#000000!important;font-weight:bold!important}
+body{background:#f0f2f5;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-size:12px;color:#000000!important;min-height:100vh}
+
+/* ─── UPLOAD SCREEN ──────────────────────────────────────────────────── */
+#upload-screen{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;padding:32px;background:linear-gradient(135deg,#1a3c6e,#0f2040)}
+.up-logo{font-size:52px;margin-bottom:12px}
+.up-title{font-size:28px;font-weight:700;color:#fff;margin-bottom:6px;letter-spacing:-0.3px}
+.up-sub{font-size:13px;color:rgba(255,255,255,0.82);margin-bottom:28px}
+.up-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;width:100%;max-width:700px;margin-bottom:24px}
+@media(max-width:600px){.up-cards{grid-template-columns:1fr}}
+.up-card{background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);border-radius:12px;padding:20px;text-align:center;transition:all 0.2s}
+.up-card.done{border-color:#10b981;background:rgba(16,185,129,0.1)}
+.up-card .icon{font-size:28px;margin-bottom:8px}
+.up-card h3{font-size:13px;font-weight:600;color:#fff;margin-bottom:4px}
+.up-card p{font-size:10.5px;color:rgba(255,255,255,0.78);margin-bottom:12px;line-height:1.5}
+.uc-opt{font-size:9px;background:rgba(212,168,67,0.2);color:#d4a843;padding:2px 7px;border-radius:4px;display:inline-block;margin-bottom:5px;font-weight:600;text-transform:uppercase;letter-spacing:0.8px}
+.up-card button{background:rgba(255,255,255,0.12);color:#fff;border:1px solid rgba(255,255,255,0.2);border-radius:7px;padding:7px 16px;font-size:11px;cursor:pointer;font-family:inherit;transition:all 0.2s}
+.up-card button:hover{background:rgba(255,255,255,0.2)}
+.uc-fn{font-size:10px;color:#10b981;margin-top:6px;font-family:monospace;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.run-btn{background:linear-gradient(135deg,#d4a843,#f0c060);color:#1a0f00;border:none;border-radius:10px;padding:13px 48px;font-size:15px;font-weight:700;cursor:pointer;opacity:0.3;transition:all 0.3s}
+.run-btn.active{opacity:1;box-shadow:0 4px 24px rgba(212,168,67,0.4)}
+input[type=file]{display:none}
+
+/* ─── TOP NAV ────────────────────────────────────────────────────────── */
+#top-nav{display:none;background:#1a3c6e;height:52px;padding:0 20px;position:sticky;top:0;z-index:200;align-items:center;justify-content:space-between}
+.nav-l{display:flex;align-items:center;gap:12px}
+.nav-diamond{font-size:22px}
+.nav-title{font-size:15px;font-weight:700;color:#fff;letter-spacing:-0.2px}
+.nav-sub{font-size:10px;color:rgba(255,255,255,0.80);margin-left:8px;text-transform:uppercase;letter-spacing:0.5px}
+.nav-r{display:flex;align-items:center;gap:8px}
+#nav-meta{font-size:10px;color:rgba(255,255,255,0.90);margin-right:6px}
+.n-btn{background:rgba(255,255,255,0.12);color:#fff;border:1px solid rgba(255,255,255,0.2);border-radius:6px;padding:6px 14px;font-size:11px;cursor:pointer;font-family:inherit;font-weight:500;display:flex;align-items:center;gap:5px;transition:all 0.2s;white-space:nowrap}
+.n-btn:hover{background:rgba(255,255,255,0.2)}
+.n-btn.gold{background:linear-gradient(135deg,#d4a843,#f0c060);color:#1a0f00;border:none;font-weight:700}
+
+/* ─── FILE DROPDOWN ──────────────────────────────────────────────────── */
+.folder-wrap{position:relative}
+#folder-popup{display:none;position:absolute;top:calc(100% + 8px);right:0;background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:16px;min-width:500px;box-shadow:0 8px 32px rgba(0,0,0,0.18);z-index:300}
+#folder-popup.open{display:block}
+.fp-row{display:flex;gap:12px;margin-bottom:10px;flex-wrap:wrap}
+.fp-item{flex:1;min-width:130px}
+.fp-lbl{font-size:9px;font-weight:700;color:#1a3c6e;text-transform:uppercase;letter-spacing:0.8px;margin-bottom:4px;display:block}
+.fp-sub{font-size:9.5px;color:#374151;margin-bottom:5px;line-height:1.4}
+.fp-btn{background:#f3f4f6;border:1px solid #e5e7eb;border-radius:6px;padding:5px 10px;font-size:10.5px;cursor:pointer;color:#374151;font-family:inherit;font-weight:500;white-space:nowrap}
+.fp-btn:hover{background:#e9ebee}
+.fp-name{font-size:9px;color:#16a34a;font-family:monospace;display:block;margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fp-saved{font-size:9px;color:#16a34a;font-family:monospace;margin-top:2px;display:block}
+.fp-run{width:100%;background:linear-gradient(135deg,#d4a843,#f0c060);color:#1a0f00;border:none;border-radius:7px;padding:9px;font-size:12px;font-weight:700;cursor:pointer;margin-top:6px}
+.fp-clear{font-size:9px;color:#dc2626;cursor:pointer;text-decoration:underline;margin-top:3px;display:block}
+
+/* ─── MAIN WRAPPER ───────────────────────────────────────────────────── */
+#app{display:none;padding:14px 16px;max-width:1600px;margin:0 auto}
+
+/* ─── HEADER ROW ─────────────────────────────────────────────────────── */
+.dash-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px}
+.dh-title{font-size:20px;font-weight:700;color:#111827;letter-spacing:-0.3px}
+.dh-date{font-size:10.5px;color:#1f2937;margin-top:2px}
+.dh-right{display:flex;align-items:center;gap:6px;font-size:10.5px;color:#1f2937;flex-shrink:0}
+.live-dot{width:8px;height:8px;border-radius:50%;background:#10b981;box-shadow:0 0 6px #10b981;display:inline-block}
+
+/* ─── ALERT ──────────────────────────────────────────────────────────── */
+.alert{border-radius:8px;padding:10px 16px;margin-bottom:12px;display:flex;align-items:center;gap:12px;border-left:4px solid;font-size:11px}
+.al-r{background:#fff5f5;border-left-color:#ef4444}.al-r h3{color:#dc2626;font-size:12px;font-weight:700}
+.al-o{background:#fffbf5;border-left-color:#f59e0b}.al-o h3{color:#d97706;font-size:12px;font-weight:700}
+.al-g{background:#f0fdf4;border-left-color:#10b981}.al-g h3{color:#059669;font-size:12px;font-weight:700}
+.alert p{color:#1f2937;line-height:1.4;margin-top:2px}
+
+/* ─── KPI STRIP ──────────────────────────────────────────────────────── */
+.kpi-strip{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-bottom:12px}
+@media(max-width:1200px){.kpi-strip{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:700px){.kpi-strip{grid-template-columns:repeat(2,1fr)}}
+
+.kpi-card{background:#fff;border:1px solid #e5e7eb;border-radius:8px;padding:12px 14px;display:flex;align-items:flex-start;gap:10px;border-top:3px solid transparent;transition:box-shadow 0.15s}
+.kpi-card:hover{box-shadow:0 2px 10px rgba(0,0,0,0.07)}
+.kpi-icon{width:34px;height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.kpi-body{flex:1;min-width:0}
+.kpi-lbl{font-size:9.5px;color:#1f2937;font-weight:500;margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpi-val{font-size:18px;font-weight:700;line-height:1;letter-spacing:-0.5px;font-family:'SF Mono','Fira Code',monospace}
+.kpi-sub{font-size:9px;color:#374151;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* ─── GRID LAYOUTS ───────────────────────────────────────────────────── */
+.row{display:grid;gap:10px;margin-bottom:10px}
+.g3{grid-template-columns:1fr 1fr 1fr}
+.g2{grid-template-columns:1fr 1fr}
+.g21{grid-template-columns:2fr 1fr}
+.g12{grid-template-columns:1fr 2fr}
+.g211{grid-template-columns:2fr 1fr 1fr}
+.g112{grid-template-columns:1fr 1fr 2fr}
+.g32{grid-template-columns:3fr 2fr}
+@media(max-width:1100px){.g3,.g21,.g12,.g211,.g112{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){.g3,.g2,.g21,.g12,.g211,.g112,.g32{grid-template-columns:1fr}}
+
+/* ─── CARDS ──────────────────────────────────────────────────────────── */
+.card{background:#fff;border-radius:8px;border:1px solid #e5e7eb;overflow:hidden}
+.card-h{padding:10px 14px;border-bottom:1px solid #f3f4f6;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px}
+.card-t{font-size:11.5px;font-weight:700;color:#111827}
+.card-s{font-size:9.5px;color:#374151}
+.card-b{padding:12px 14px}
+.card-bs{padding:8px 12px}
+
+/* ─── PIPELINE BARS ──────────────────────────────────────────────────── */
+.pb-row{margin-bottom:5px}
+.pb-top{display:flex;justify-content:space-between;margin-bottom:2px}
+.pb-name{font-size:9.5px;font-weight:600;color:#111827}
+.pb-pct{font-size:9.5px;font-weight:700}
+.pb-track{position:relative;height:13px;background:#f1f5f9;border-radius:3px;overflow:hidden}
+.pb-cap-bar{position:absolute;left:0;top:0;height:100%;background:#dde1e7;border-radius:3px}
+.pb-stock-bar{position:absolute;left:0;top:0;height:100%;border-radius:3px}
+.pb-cnt-lbl{position:absolute;right:3px;top:50%;transform:translateY(-50%);font-size:8.5px;font-weight:700;color:#111827;pointer-events:none}
+
+/* ─── FUNNEL BARS ────────────────────────────────────────────────────── */
+.fn-row{display:flex;align-items:center;gap:6px;margin-bottom:5px}
+.fn-lbl{width:88px;font-size:9.5px;font-weight:500;color:#374151;text-align:right;flex-shrink:0}
+.fn-track{flex:1;background:#f3f4f6;border-radius:4px;height:22px;overflow:hidden}
+.fn-fill{height:100%;border-radius:4px;display:flex;align-items:center;padding-left:8px}
+.fn-fill span{font-size:9.5px;font-weight:700;color:#fff;white-space:nowrap}
+.fn-ct{width:44px;font-size:9.5px;font-family:monospace;font-weight:700;color:#374151;flex-shrink:0;text-align:right}
+.fn-pct{width:34px;font-size:9px;color:#374151;flex-shrink:0;text-align:right}
+
+/* ─── AGING BARS ─────────────────────────────────────────────────────── */
+.ag-row{display:flex;align-items:center;gap:6px;margin-bottom:5px}
+.ag-lbl{width:110px;font-size:9.5px;color:#374151;text-align:left;flex-shrink:0;font-weight:500;white-space:normal;overflow:visible;text-overflow:clip}
+.ag-track{flex:1;background:#f1f5f9;border-radius:3px;height:16px;overflow:hidden}
+.ag-fill{height:100%;border-radius:3px;display:flex;align-items:center;padding-left:5px}
+.ag-fill span{font-size:8.5px;font-weight:700;color:#fff}
+.ag-ct{width:30px;font-size:9.5px;font-family:monospace;font-weight:600;color:#374151;flex-shrink:0;text-align:right}
+
+/* ─── TABLES ─────────────────────────────────────────────────────────── */
+.tbl{width:100%;border-collapse:collapse;font-size:10.5px}
+.tbl thead th{background:#1a3c6e;color:#fff;padding:7px 9px;text-align:left;font-weight:600;font-size:9.5px;text-transform:uppercase;letter-spacing:0.4px;white-space:nowrap;cursor:pointer;border-right:1px solid rgba(255,255,255,0.1)}
+.tbl thead th:last-child{border-right:none}
+.tbl thead th:hover{background:#142d56}
+.tbl thead th.asc::after{content:' ↑'}.tbl thead th.desc::after{content:' ↓'}
+.tbl tbody tr{border-bottom:1px solid #f3f4f6;transition:background 0.12s}
+.tbl tbody tr:nth-child(even){background:#fafbfc}
+.tbl tbody tr:hover{background:#eff6ff!important;cursor:pointer}
+.tbl tbody td{padding:6px 9px;vertical-align:middle}
+.mono{font-family:monospace}
+.val-g{color:#d97706;font-weight:700;font-family:monospace}
+.num-r{font-family:monospace;text-align:right}
+.badge{display:inline-flex;align-items:center;gap:2px;font-size:9.5px;padding:2px 7px;border-radius:4px;font-weight:700;white-space:nowrap}
+.b-ok{background:#dcfce7;color:#15803d}
+.b-warn{background:#fef9c3;color:#92400e}
+.b-over{background:#fee2e2;color:#b91c1c}
+.days-ok{color:#16a34a;font-weight:700;font-family:monospace}
+.days-bad{color:#dc2626;font-weight:700;font-family:monospace}
+
+/* ─── INSIGHTS PANEL ─────────────────────────────────────────────────── */
+.ins-item{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid #f3f4f6}
+.ins-item:last-child{border-bottom:none}
+.ins-icon{width:30px;height:30px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+.ins-body h4{font-size:11px;font-weight:700;color:#111827;margin-bottom:2px}
+.ins-body p{font-size:10px;color:#1f2937;line-height:1.5}
+.ins-body .rec{font-size:10px;color:#374151;margin-top:3px;line-height:1.5}
+.ins-body .rec li{margin-left:12px;margin-top:1px}
+
+/* ─── SKILL SECTION ──────────────────────────────────────────────────── */
+#skill-section{display:none}
+.skill-hdr{background:linear-gradient(135deg,#f5f3ff,#ede9fe);border-bottom:1px solid #ddd6fe}
+
+
+/* ─── GENERATED TABLE STATUS HELPERS ─────────────────────────────────── */
+.st-ok{background:#dcfce7;color:#15803d;font-size:9.5px;padding:2px 7px;border-radius:4px;font-weight:700;white-space:nowrap;display:inline-block;margin-top:2px}
+.st-warn{background:#fef9c3;color:#92400e;font-size:9.5px;padding:2px 7px;border-radius:4px;font-weight:700;white-space:nowrap;display:inline-block;margin-top:2px}
+.st-over{background:#fee2e2;color:#b91c1c;font-size:9.5px;padding:2px 7px;border-radius:4px;font-weight:700;white-space:nowrap;display:inline-block;margin-top:2px}
+.pb-wrap{height:5px;background:#e5e7eb;border-radius:999px;overflow:hidden;min-width:70px;margin-bottom:3px}
+.pb-fill{height:100%;border-radius:999px}
+.dt-dept{font-weight:600;color:#111827}
+.dt-num{font-family:monospace;text-align:right}
+.dt-val{font-family:monospace;color:#d97706;font-weight:700;text-align:right}
+.dt-days{font-family:monospace;text-align:right;font-weight:700}
+
+
+/* ─── LAYOUT UPDATE: STAGE + TOP PRIORITY SIDE BY SIDE ─────────────── */
+.stage-priority-row{display:grid;grid-template-columns:minmax(0,55%) minmax(520px,45%);gap:10px;margin-bottom:10px;align-items:start}
+@media(max-width:1100px){.stage-priority-row{grid-template-columns:1fr}}
+.status-legend{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:10.5px;color:#111827;font-weight:700}
+.status-legend .item{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.status-dot{width:9px;height:9px;border-radius:999px;display:inline-block}
+.status-dot.normal{background:#10b981}
+.status-dot.above{background:#f59e0b}
+.status-dot.over{background:#ef4444}
+.dept-status-cell{min-width:110px}
+.dept-status-cell .pb-wrap{height:7px;margin:0;min-width:96px;background:#e5e7eb}
+
+
+/* ─── VIEW MODE PAGES ─────────────────────────────────────────────────── */
+:root{--nav-h:52px;--kpi-h:0px;--view-gap:10px;--view-h:calc(100vh - var(--nav-h) - var(--kpi-h) - 22px)}
+html{scroll-padding-top:calc(var(--nav-h) + 8px)}
+.view-page{scroll-margin-top:calc(var(--nav-h) + 8px);min-height:var(--view-h);display:flex;flex-direction:column;justify-content:flex-start;margin-bottom:12px}
+#view-page-1{padding-top:2px}
+#view-page-2{padding-top:2px}
+.stage-priority-row.view-page{display:grid}
+#view-page-3{padding-top:2px}
+#view-page-4{padding-top:2px}
+#view-mode-btn.active{background:#0f766e!important;border-color:#14b8a6!important;color:#fff!important;box-shadow:0 0 0 2px rgba(20,184,166,0.18)}
+#view-page-indicator{display:none;position:fixed;right:184px;top:13px;z-index:260;background:rgba(15,23,42,0.38);color:#fff;border:1px solid rgba(255,255,255,0.22);border-radius:8px;padding:5px 9px;font-size:10.5px;font-weight:800;letter-spacing:.1px;backdrop-filter:blur(6px)}
+body.view-mode-on #view-page-indicator{display:block}
+body.view-mode-on #kpi-strip{position:sticky;top:var(--nav-h);z-index:180;background:#eef2f7;padding:8px 0 10px 0;margin-bottom:10px;box-shadow:0 8px 14px rgba(15,23,42,0.08)}
+body.view-mode-on .view-page{height:var(--view-h);min-height:var(--view-h);max-height:var(--view-h);overflow:hidden;margin-bottom:18px}
+body.view-mode-on #view-page-1 .card{height:100%;display:flex;flex-direction:column;overflow:hidden}
+body.view-mode-on #view-page-1 .card>div[style*="height:430px"]{height:calc(100% - 42px)!important;min-height:0!important;padding-bottom:12px!important}
+body.view-mode-on #view-page-2{align-items:stretch;grid-template-columns:minmax(0,55%) minmax(520px,45%)}
+body.view-mode-on #view-page-2 .card{height:100%;display:flex;flex-direction:column;overflow:hidden}
+body.view-mode-on #view-page-2 .card>div[style*="overflow-x:auto"],body.view-mode-on #top-stones-wrap{flex:1;min-height:0;overflow:hidden!important;background:#fff}
+body.view-mode-on #view-page-2 table{height:100%;width:100%;border-collapse:collapse;table-layout:fixed}
+body.view-mode-on #view-page-2 tbody tr{height:auto}
+body.view-mode-on #stage-tbl th,body.view-mode-on #stage-tbl td{padding-top:5px!important;padding-bottom:5px!important}
+body.view-mode-on #top-stones-wrap table{font-size:8.8px!important}
+body.view-mode-on #top-stones-wrap th,body.view-mode-on #top-stones-wrap td{padding:2px 4px!important;line-height:1.02!important}
+body.view-mode-on #view-page-3{display:flex;flex-direction:column;overflow:hidden}
+body.view-mode-on #view-page-3>div{min-height:0;margin-bottom:0!important;flex:1;display:flex;flex-direction:column}
+body.view-mode-on #view-page-3 .card{height:100%;display:flex;flex-direction:column;overflow:hidden}
+body.view-mode-on #view-page-3 .card>div[style*="overflow-x:auto"]{flex:1;min-height:0;overflow:auto!important}
+body.view-mode-on #view-page-3 .dept-card-grid{flex:1;min-height:0;overflow:auto!important}
+body.view-mode-on #view-page-4{display:block;overflow:hidden}
+body.view-mode-on #view-page-4 .row.g3{height:100%;min-height:0;display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:0!important}
+body.view-mode-on #view-page-4 .card{height:100%;display:flex;flex-direction:column;overflow:hidden}
+body.view-mode-on #view-page-4 .card>div[style*="overflow-x:auto"],body.view-mode-on #view-page-4 .card-b,body.view-mode-on #shape-wrap,body.view-mode-on #sz-tbl-wrap{flex:1;min-height:0;overflow:auto!important}
+body.view-mode-on #dept-tbl th,body.view-mode-on #dept-tbl td,body.view-mode-on #sz-tbl-wrap th,body.view-mode-on #sz-tbl-wrap td{padding-top:4px!important;padding-bottom:4px!important}
+body.view-mode-on .shape-graph-row{padding:5px 0!important}
+@media(max-width:1100px){body.view-mode-on #view-page-2{grid-template-columns:1fr}body.view-mode-on #view-page-4 .row.g3{grid-template-columns:1fr}}
+
+
+
+/* ─── PAGE 2 GRAPHICAL MODE: STAGE FLOW + PRIORITY RANKING ───────────── */
+.stage-priority-row.page2-graphical{display:grid;grid-template-columns:1fr;gap:8px;margin-bottom:8px;align-items:stretch}
+.stage-flow-card,.priority-graphic-card{overflow:hidden}
+.stage-legend-inline{display:flex;align-items:center;gap:14px;font-size:10px;font-weight:800;color:#1f2937}
+.stage-legend-inline span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.stage-legend-inline .dot{width:9px;height:9px;border-radius:999px;display:inline-block}
+.stage-legend-inline .dot.normal{background:#10b981}.stage-legend-inline .dot.warn{background:#f59e0b}.stage-legend-inline .dot.over{background:#dc2626}
+.stage-flow-wrap{padding:10px 9px;background:linear-gradient(180deg,#ffffff,#f8fafc);overflow-x:auto;overflow-y:hidden}
+.stage-flow-one-row{display:grid;grid-template-columns:repeat(15,minmax(82px,1fr));gap:6px;min-width:1320px}
+.stage-flow-node{position:relative;border:1px solid #dbe4ef;border-radius:10px;background:#fff;padding:6px 5px 6px;min-height:118px;box-shadow:0 2px 7px rgba(15,23,42,.055);cursor:pointer;display:flex;flex-direction:column;align-items:center;text-align:center;justify-content:flex-start;transition:transform .12s ease,box-shadow .12s ease,border-color .12s ease}
+.stage-flow-node:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(15,23,42,.12);border-color:#93c5fd}
+.stage-flow-node:not(:last-child)::after{content:'›';position:absolute;right:-8px;top:50%;transform:translateY(-50%);font-size:18px;font-weight:900;color:#94a3b8;z-index:2}
+.stage-flow-node.normal{background:linear-gradient(180deg,#fff,#f3fff8);border-color:#bbf7d0}
+.stage-flow-node.warn{background:linear-gradient(180deg,#fff,#fff8ec);border-color:#fed7aa}
+.stage-flow-node.over{background:linear-gradient(180deg,#fff,#fff1f1);border-color:#fecaca}
+.stage-seq{position:absolute;top:-10px;left:50%;transform:translateX(-50%);font-size:9px;font-weight:900;color:#0f172a;background:#fff;border:1px solid #e5e7eb;border-radius:999px;padding:1px 7px;box-shadow:0 1px 3px rgba(15,23,42,.08)}
+.stage-icon{width:27px;height:27px;border-radius:999px;display:flex;align-items:center;justify-content:center;font-size:14px;margin:1px auto 4px;background:#eef6ff;color:#1d4ed8}
+.stage-flow-node.normal .stage-icon{background:#dcfce7;color:#15803d}.stage-flow-node.warn .stage-icon{background:#ffedd5;color:#d97706}.stage-flow-node.over .stage-icon{background:#fee2e2;color:#dc2626}
+.stage-name{font-size:8.6px;line-height:1.08;font-weight:900;color:#0f172a;min-height:20px;display:flex;align-items:center;justify-content:center}
+.stage-metrics{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:3px;margin-top:5px}
+.stage-metric{border-radius:6px;background:rgba(255,255,255,.78);border:1px solid rgba(226,232,240,.9);padding:3px 1px}
+.stage-metric .lbl{display:block;font-size:7px;color:#64748b;font-weight:800;text-transform:uppercase;letter-spacing:.1px}
+.stage-metric .val{display:block;font-family:monospace;font-size:9.8px;color:#0f172a;font-weight:900;margin-top:0}
+.stage-status-pill{margin-top:auto;display:inline-flex;align-items:center;justify-content:center;width:86%;border-radius:999px;padding:2px 5px;font-size:8px;font-weight:900}
+.stage-status-pill.normal{background:#dcfce7;color:#15803d}.stage-status-pill.warn{background:#ffedd5;color:#c2410c}.stage-status-pill.over{background:#fee2e2;color:#b91c1c}
+.priority-graphic-wrap{padding:0 8px 8px;background:#fff;overflow:auto}
+.priority-table-graphic{width:100%;border-collapse:separate;border-spacing:0 2px;font-size:9px}
+.priority-table-graphic thead th{padding:4px 7px;text-align:left;font-size:8.5px;color:#334155;font-weight:900;border-bottom:1px solid #e5e7eb;white-space:nowrap;background:#fff}
+.priority-table-graphic thead th.sortable{cursor:pointer;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}
+.priority-table-graphic tbody tr{background:#fff;box-shadow:0 0 0 1px #e5e7eb;border-radius:10px;cursor:pointer;transition:transform .12s ease,box-shadow .12s ease}
+.priority-table-graphic tbody tr:hover{transform:translateY(-1px);box-shadow:0 4px 13px rgba(15,23,42,.11)}
+.priority-table-graphic tbody tr.high-age{background:#fff5f5;box-shadow:0 0 0 1px #fecaca}
+.priority-table-graphic td{padding:3px 7px;vertical-align:middle;color:#0f172a;font-weight:700}
+.rank-badge{display:inline-flex;align-items:center;justify-content:center;width:19px;height:19px;border-radius:999px;background:#1e3a8a;color:#fff;font-weight:900;font-size:9.5px;box-shadow:inset 0 -1px 0 rgba(255,255,255,.22)}
+.rank-badge.top1{background:linear-gradient(135deg,#f59e0b,#fbbf24)}.rank-badge.top2{background:linear-gradient(135deg,#64748b,#cbd5e1)}.rank-badge.top3{background:linear-gradient(135deg,#c2410c,#fb923c)}
+.priority-dept{display:flex;align-items:center;gap:5px;min-width:0}
+.priority-dept .mini-ico{width:16px;height:16px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;font-size:8px;background:#ffedd5;color:#d97706;flex-shrink:0}
+.priority-dept .txt{white-space:normal;overflow:visible;text-overflow:clip;max-width:210px}
+.shape-chip{display:inline-flex;border:1px solid #dbeafe;background:#eff6ff;color:#1d4ed8;border-radius:999px;padding:1px 6px;font-size:8px;font-weight:900;white-space:nowrap}
+.value-bar-cell{display:grid;grid-template-columns:minmax(110px,1fr) 78px;gap:8px;align-items:center}
+.value-track{height:6px;background:#eef2ff;border-radius:999px;overflow:hidden}.value-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#2563eb,#60a5fa)}
+.value-text{font-family:monospace;font-size:9.5px;color:#2563eb;font-weight:900;text-align:right;white-space:nowrap}
+.days-pill{display:inline-flex;align-items:center;justify-content:center;min-width:29px;border-radius:999px;padding:2px 7px;font-weight:900;font-size:8.5px}
+.days-pill.ok{background:#dcfce7;color:#15803d}.days-pill.bad{background:#fee2e2;color:#dc2626;border:1px solid #fecaca}
+body.view-mode-on #view-page-2.page2-graphical{display:grid;grid-template-columns:1fr;grid-template-rows:minmax(250px,1fr) auto;gap:8px;align-items:stretch;overflow:hidden}
+body.view-mode-on #view-page-2.page2-graphical .card{height:auto;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+body.view-mode-on #view-page-2.page2-graphical .stage-flow-card{min-height:250px;max-height:none}
+body.view-mode-on #view-page-2.page2-graphical .priority-graphic-card{min-height:0;flex:0 0 auto}
+body.view-mode-on #view-page-2.page2-graphical .stage-flow-wrap{flex:1;min-height:0;padding-top:16px;display:flex;align-items:stretch}
+body.view-mode-on #view-page-2.page2-graphical .stage-flow-one-row{height:100%;align-items:stretch}
+body.view-mode-on #view-page-2.page2-graphical .stage-flow-node{height:100%;min-height:178px;padding-top:10px;padding-bottom:9px;justify-content:flex-start}
+body.view-mode-on #view-page-2.page2-graphical .stage-icon{width:34px;height:34px;font-size:17px;margin-bottom:7px}
+body.view-mode-on #view-page-2.page2-graphical .stage-name{font-size:9.5px;line-height:1.12;min-height:30px}
+body.view-mode-on #view-page-2.page2-graphical .stage-metrics{gap:4px;margin-top:8px}
+body.view-mode-on #view-page-2.page2-graphical .stage-metric{padding:5px 2px}
+body.view-mode-on #view-page-2.page2-graphical .stage-metric .lbl{font-size:7.4px}
+body.view-mode-on #view-page-2.page2-graphical .stage-metric .val{font-size:10.8px}
+body.view-mode-on #view-page-2.page2-graphical .stage-status-pill{padding:4px 5px;font-size:8.8px}
+body.view-mode-on #view-page-2.page2-graphical .priority-graphic-wrap{flex:0 0 auto;min-height:0;overflow:hidden!important}
+body.view-mode-on #view-page-2.page2-graphical table{height:auto;table-layout:auto}
+@media(max-width:1100px){.stage-flow-one-row{min-width:1320px}.priority-table-graphic{min-width:760px}}
+
+#top-stones-wrap .priority-table-graphic{font-size:10.2px!important;table-layout:auto!important;height:auto!important}
+#top-stones-wrap .priority-table-graphic th,#top-stones-wrap .priority-table-graphic td{padding:3px 7px!important;line-height:1.02!important;vertical-align:middle!important}
+#top-stones-wrap .priority-table-graphic th:nth-child(n),#top-stones-wrap .priority-table-graphic td:nth-child(n){width:auto;max-width:none}
+body.view-mode-on #top-stones-wrap .priority-table-graphic{font-size:9.7px!important}
+body.view-mode-on #top-stones-wrap .priority-table-graphic th,body.view-mode-on #top-stones-wrap .priority-table-graphic td{padding:2px 7px!important;line-height:1!important}
+body.view-mode-on #view-page-2.page2-graphical .stage-flow-one-row{min-width:1320px}
+
+/* v28 compact one-screen fit for Page 2 */
+body.view-mode-on #view-page-2.page2-graphical .card-h{padding:7px 10px!important;min-height:30px!important}
+body.view-mode-on #view-page-2.page2-graphical .card-t{font-size:12px!important}
+body.view-mode-on #view-page-2.page2-graphical .card-s{font-size:9px!important}
+body.view-mode-on #view-page-2.page2-graphical .stage-legend-inline{font-size:9px!important;gap:10px!important}
+body.view-mode-on #top-stones-wrap .value-bar-cell{grid-template-columns:minmax(90px,1fr) 66px!important;gap:6px!important}
+body.view-mode-on #top-stones-wrap .priority-dept .txt{max-width:260px!important}
+body.view-mode-on #top-stones-wrap .priority-table-graphic tbody tr{box-shadow:0 0 0 1px #e5e7eb!important}
+
+
+/* ─── DEPARTMENT CARD GRID (VIEW MODE PAGE 3) ────────────────────────── */
+.dept-card-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;padding:16px;background:transparent;overflow:auto;flex:1;min-height:0;font-family:"Inter",sans-serif}
+.dept-card{position:relative;background:#ffffff;border:1px solid rgba(226, 232, 240, 0.8);border-radius:16px;padding:18px;box-shadow:0 4px 14px rgba(15,23,42,0.03);cursor:pointer;transition:all .25s cubic-bezier(0.4, 0, 0.2, 1);min-height:165px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+.dept-card::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:transparent;transition:background .25s ease}
+.dept-card.status-over::before{background:linear-gradient(90deg, #ef4444, #f87171)}
+.dept-card.status-above::before{background:linear-gradient(90deg, #f59e0b, #fbbf24)}
+.dept-card.status-normal::before{background:linear-gradient(90deg, #10b981, #34d399)}
+.dept-card:hover{transform:translateY(-4px);box-shadow:0 12px 24px rgba(15,23,42,0.08);border-color:#cbd5e1}
+.dept-card-head{display:flex;gap:12px;align-items:center;margin-bottom:12px;min-height:48px}
+.dept-fake-photo{width:48px;height:48px;border-radius:12px;flex:0 0 48px;overflow:hidden;background:#f1f5f9;box-shadow:inset 0 0 0 1px rgba(15,23,42,.05)}
+.dept-fake-photo svg{display:block;width:100%;height:100%}
+.dept-card-title{min-width:0;flex:1}
+.dept-card-name{font-size:13px;font-weight:700;color:#1e293b;line-height:1.2;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;letter-spacing:-0.2px}
+.dept-card-headname{font-size:11px;font-weight:600;color:#64748b;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dept-card-metrics{display:grid;grid-template-columns:1fr 1fr;gap:12px 10px;margin-top:8px}
+.dept-card-metric{display:flex;flex-direction:column;gap:4px}
+.dept-card-metric .lbl{font-size:9.5px;color:#94a3b8;font-weight:700;text-transform:uppercase;letter-spacing:0.5px}
+.dept-card-metric .val{font-size:14px;color:#0f172a;font-weight:800;font-family:"Inter",monospace;letter-spacing:-0.3px}
+.dept-card-metric .val.money{color:#d97706}
+.dept-card-metric .val.bad-days{color:#ef4444}
+.dept-card-metric .val.good-days{color:#10b981}
+.dept-card-status{margin-top:14px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:12px;border-top:1px solid #f1f5f9}
+.dept-card-status .status-pill{font-size:10px;font-weight:700;border-radius:6px;padding:4px 8px;white-space:nowrap;letter-spacing:0.2px}
+.dept-card-status .normal{background:rgba(16, 185, 129, 0.1);color:#059669}
+.dept-card-status .above{background:rgba(245, 158, 11, 0.1);color:#d97706}
+.dept-card-status .over{background:rgba(239, 68, 68, 0.1);color:#dc2626}
+.dept-card-status .util-mini{flex:1;height:6px;border-radius:999px;background:#f1f5f9;overflow:hidden;box-shadow:inset 0 1px 2px rgba(0,0,0,0.04)}
+.dept-card-status .util-mini span{display:block;height:100%;border-radius:999px;transition:width 0.4s ease}
+.dept-card-seq{position:absolute;top:10px;right:10px;font-size:10px;color:#94a3b8;font-weight:700;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;width:22px;height:22px;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 2px rgba(0,0,0,0.02)}
+@media(max-width:1400px){.dept-card-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:1050px){.dept-card-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.dept-card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.dept-card{min-height:150px}}
+body.view-mode-on #view-page-3 .card>div.dept-card-grid{overflow:auto!important;flex:1;min-height:0}
+
+/* ─── POPUP ──────────────────────────────────────────────────────────── */
+#pop-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:500;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(4px)}
+#pop-overlay.show{display:flex}
+#pop-box{background:#fff;border-radius:12px;width:100%;max-width:1220px;max-height:92vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,0.2)}
+.pop-h{background:#1a3c6e;padding:12px 18px;display:flex;justify-content:space-between;align-items:center}
+.pop-h h3{font-size:13px;font-weight:700;color:#fff}
+.pop-close{background:rgba(255,255,255,0.1);border:none;color:#fff;width:26px;height:26px;border-radius:6px;cursor:pointer;font-size:15px;display:flex;align-items:center;justify-content:center}
+.pop-close:hover{background:rgba(255,255,255,0.2)}
+.pop-b{padding:16px 18px;overflow-y:auto;flex:1}
+.pop-kpis{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.pop-kpi{background:#f9fafb;border:1px solid #e5e7eb;border-radius:8px;padding:9px 12px;min-width:100px;flex:1}
+.pop-kpi .v{font-size:17px;font-weight:700;font-family:monospace;margin-bottom:2px}
+.pop-kpi .l{font-size:9.5px;color:#1f2937}
+
+@media(max-width:600px){
+  #app{padding:10px}
+  .kpi-strip{grid-template-columns:1fr 1fr}
+  .kpi-val{font-size:15px}
+  .dh-title{font-size:16px}
+}
+
+
+
+/* ─── DIRECTOR DEPARTMENT ANALYSIS PANEL ─────────────────────────────── */
+.exec-panel{display:grid;grid-template-columns:1.15fr 1.35fr 1.1fr;gap:12px;margin-bottom:14px}
+.exec-card{background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:12px;box-shadow:0 1px 3px rgba(15,23,42,0.04)}
+.exec-card h4{font-size:11px;font-weight:900;color:#0f3f7a;text-transform:uppercase;letter-spacing:.3px;margin-bottom:8px}
+.exec-head{display:flex;gap:12px;align-items:center}
+.exec-avatar{width:92px;height:92px;border-radius:10px;background:linear-gradient(135deg,#dbeafe,#0f3f7a);display:flex;align-items:center;justify-content:center;color:#fff;font-size:26px;font-weight:900;box-shadow:inset 0 0 0 1px rgba(255,255,255,0.35)}
+.exec-name{font-size:14px;font-weight:900;color:#0f172a;margin-bottom:5px}
+.exec-role{font-size:11px;font-weight:800;color:#0f3f7a;margin-bottom:6px}
+.exec-small{font-size:10.5px;color:#1f2937;line-height:1.45;font-weight:600}
+.exec-purpose{font-size:11px;color:#111827;line-height:1.55;font-weight:600}
+.exec-status-badge{display:inline-flex;align-items:center;gap:6px;border-radius:8px;padding:6px 10px;font-size:11px;font-weight:900;margin-bottom:8px}
+.exec-status-badge.yes{background:#fee2e2;color:#b91c1c}.exec-status-badge.monitor{background:#fef3c7;color:#92400e}.exec-status-badge.no{background:#dcfce7;color:#15803d}
+.exec-metrics{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-bottom:14px}
+.exec-metric{background:#f8fafc;border:1px solid #e5e7eb;border-radius:9px;padding:10px;text-align:center}
+.exec-metric .v{font-size:17px;font-weight:900;font-family:monospace;color:#0f172a}.exec-metric .l{font-size:9.5px;font-weight:800;color:#334155;margin-top:3px}
+.exec-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:12px}
+.exec-list{margin:0;padding-left:15px;font-size:11px;color:#111827;line-height:1.55;font-weight:600}.exec-list li{margin-bottom:4px}
+.exec-impact-title{font-size:11px;font-weight:900;margin-bottom:4px}.impact-up{color:#047857}.impact-down{color:#b91c1c}.impact-biz{color:#d97706}
+.exec-note{background:#fff5f5;border:1px solid #fecaca;color:#b91c1c;border-radius:8px;padding:8px 10px;font-size:11px;font-weight:900;margin-top:8px}
+.skill-mini-table{width:100%;border-collapse:collapse;font-size:10.5px}.skill-mini-table td{border:1px solid #e5e7eb;padding:6px 8px;color:#111827;font-weight:600}.skill-mini-table td:first-child{background:#f8fafc;font-weight:900;color:#334155;width:48%}
+@media(max-width:1000px){.exec-panel,.exec-grid{grid-template-columns:1fr}.exec-metrics{grid-template-columns:repeat(2,1fr)}}
+
+/* ─── DARK READABILITY OVERRIDES ─────────────────────────────────────── */
+body{color:#0f172a!important}
+.compact-hdr{display:none!important}
+.dh-right,#refresh-t{color:#0f172a!important;font-weight:600!important}
+.nav-title{color:#ffffff!important;text-shadow:0 1px 1px rgba(0,0,0,0.35)}
+.nav-sub{color:rgba(255,255,255,0.92)!important}
+#nav-meta{display:none!important}
+.card-t{color:#020617!important;font-weight:800!important}
+.card-s,.kpi-sub,.fp-sub,.fn-pct,.card-b,.tbl tbody td{color:#1f2937!important}
+.kpi-lbl{color:#1f2937!important;font-weight:700!important}
+.kpi-val{font-weight:800!important}
+.tbl{color:#0f172a!important;font-size:11px!important}
+.tbl tbody td{font-weight:600!important}
+.tbl thead th{background:#163a6b!important;color:#ffffff!important;font-weight:800!important}
+.ag-lbl,.pb-name,.fn-lbl,.dt-dept,.dt-num,.dt-days{color:#0f172a!important}
+.alert p{color:#1f2937!important;font-weight:600!important}
+.pop-kpi .l,.pop-b,#pop-cnt{color:#1f2937!important}
+#top-stones-wrap table,#sz-tbl-wrap table{color:#0f172a!important}
+#top-stones-wrap td,#sz-tbl-wrap td{color:#0f172a!important;font-weight:600!important}
+#top-stones-wrap th,#sz-tbl-wrap th{font-weight:800!important}
+
+.stage-flow-cell{white-space:normal!important;line-height:1.28!important;min-width:130px;max-width:230px;color:#0f172a!important;font-weight:700!important;word-break:normal;overflow-wrap:anywhere}
+.stage-bottleneck-cell{font-weight:800!important;white-space:nowrap}
+.stage-bottleneck-cell .st-over{background:#fee2e2;color:#b91c1c;padding:2px 7px;border-radius:5px}
+.stage-bottleneck-cell .st-warn{background:#fef3c7;color:#92400e;padding:2px 7px;border-radius:5px}
+.stage-bottleneck-cell .st-ok{background:#dcfce7;color:#15803d;padding:2px 7px;border-radius:5px}
+
+.stage-priority-row .card{align-self:start;display:block;height:auto}
+#top-stones-wrap{background:#fff;display:block}
+#top-stones-wrap table{font-size:9.2px!important;table-layout:fixed;width:100%}
+#top-stones-wrap th,#top-stones-wrap td{padding:3px 5px!important;line-height:1.06!important;vertical-align:middle!important}
+#top-stones-wrap tbody tr{height:24px}
+#top-stones-wrap thead tr{height:26px}
+#top-stones-wrap th:nth-child(1),#top-stones-wrap td:nth-child(1){width:26px;text-align:center}
+#top-stones-wrap th:nth-child(2),#top-stones-wrap td:nth-child(2){width:80px;white-space:nowrap;word-break:normal;overflow:hidden;text-overflow:ellipsis}
+#top-stones-wrap th:nth-child(3),#top-stones-wrap td:nth-child(3){width:120px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#top-stones-wrap th:nth-child(4),#top-stones-wrap td:nth-child(4){width:82px;white-space:normal;word-break:break-word}
+#top-stones-wrap th:nth-child(5),#top-stones-wrap td:nth-child(5){width:62px;white-space:nowrap;text-align:right}
+#top-stones-wrap th:nth-child(6),#top-stones-wrap td:nth-child(6){width:92px;white-space:nowrap;text-align:right}
+#top-stones-wrap th:nth-child(7),#top-stones-wrap td:nth-child(7){width:42px;white-space:nowrap;text-align:right}
+#stage-tbl th,#stage-tbl td{padding-top:7px!important;padding-bottom:7px!important}
+
+/* ─── V14 TABLE/COLOR FIXES ───────────────────────────────────────── */
+#top-stones-wrap table thead tr{background:#163a6b!important}
+#top-stones-wrap table thead th{background:#163a6b!important;color:#fff!important}
+#top-stones-wrap tbody tr.high-age{background:#fff5f5!important}
+#top-stones-wrap .tp-size{color:#2563eb!important;font-weight:800!important}
+#top-stones-wrap .tp-value{color:#d97706!important;font-weight:900!important}
+#top-stones-wrap .tp-days-red{color:#dc2626!important;font-weight:900!important}
+#top-stones-wrap .tp-days-ok{color:#15803d!important;font-weight:800!important}
+.shape-demand-table{width:100%;border-collapse:collapse;font-size:10px;color:#0f172a}
+.shape-demand-table th{background:#163a6b;color:#fff;padding:7px 8px;text-align:left;font-weight:800;white-space:nowrap}
+.shape-demand-table td{padding:6px 8px;border-bottom:1px solid #e5e7eb;font-weight:700;vertical-align:middle}
+.shape-demand-table tr:nth-child(even){background:#f8fafc}
+.shape-demand-table .num{text-align:right;font-family:monospace}
+.shape-status{display:inline-block;border-radius:5px;padding:2px 7px;font-weight:800;font-size:9.5px;white-space:nowrap}
+.shape-status.ok{background:#dcfce7;color:#15803d}
+.shape-status.warn{background:#fef3c7;color:#92400e}
+.shape-status.over{background:#fee2e2;color:#b91c1c}
+.shape-status.nodata{background:#e5e7eb;color:#374151}
+
+.shape-graph{display:flex;flex-direction:column;gap:7px;padding:2px 0}
+.shape-graph-row{display:grid;grid-template-columns:92px minmax(130px,1fr) 86px;gap:8px;align-items:center;border-bottom:1px solid #e5e7eb;padding:5px 0}
+.shape-graph-row:last-child{border-bottom:none}
+.shape-graph-name{font-size:10.5px;font-weight:900;color:#0f172a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.shape-graph-track{position:relative;height:22px;background:#eef2f7;border-radius:5px;overflow:hidden}
+.shape-graph-cap{position:absolute;left:0;top:0;height:100%;background:#93c5fd;border-radius:5px;opacity:.9}
+.shape-graph-inc{position:absolute;left:0;top:0;height:100%;border-radius:5px;opacity:.9}
+.shape-graph-inc.ok{background:#10b981}
+.shape-graph-inc.warn{background:#f59e0b}
+.shape-graph-inc.over{background:#ef4444}
+.shape-graph-inc.nodata{background:#94a3b8}
+.shape-graph-label{position:absolute;left:6px;top:50%;transform:translateY(-50%);font-size:9px;font-weight:900;color:#0f172a;text-shadow:0 1px 0 rgba(255,255,255,.5);white-space:nowrap}
+.shape-graph-meta{font-size:9.2px;font-weight:800;color:#0f172a;line-height:1.25;text-align:right}
+.shape-graph-gap.over{color:#dc2626}
+.shape-graph-gap.ok{color:#15803d}
+.shape-graph-legend{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:9.5px;font-weight:800;color:#0f172a;margin-bottom:6px}
+.shape-legend-box{width:10px;height:10px;border-radius:3px;display:inline-block;margin-right:4px;vertical-align:-1px}
+.shape-legend-box.incoming{background:#ef4444}
+.shape-legend-box.capacity{background:#93c5fd}
+.skill-empty{font-size:11px;color:#374151;background:#f8fafc;border:1px dashed #cbd5e1;border-radius:7px;padding:10px;line-height:1.45;font-weight:700}
+
+
+
+/* v30 FIX: remove Page 2 dead spacer in both normal and view mode.
+   Keep 2B design/data unchanged; only stop 2A from stretching into empty space. */
+#view-page-2.page2-graphical{
+  align-content:start!important;
+  gap:8px!important;
+}
+#view-page-2.page2-graphical .stage-flow-card{
+  height:auto!important;
+  min-height:0!important;
+}
+#view-page-2.page2-graphical .stage-flow-wrap{
+  flex:0 0 auto!important;
+  min-height:0!important;
+  padding-bottom:8px!important;
+}
+#view-page-2.page2-graphical .stage-flow-one-row{
+  height:auto!important;
+  align-items:start!important;
+}
+#view-page-2.page2-graphical .stage-flow-node{
+  height:auto!important;
+}
+body.view-mode-on #view-page-2.page2-graphical{
+  display:grid!important;
+  grid-template-columns:1fr!important;
+  grid-template-rows:auto auto!important;
+  align-content:start!important;
+  align-items:start!important;
+  gap:8px!important;
+  overflow:hidden!important;
+}
+body.view-mode-on #view-page-2.page2-graphical .card{
+  height:auto!important;
+  min-height:0!important;
+  flex:0 0 auto!important;
+}
+body.view-mode-on #view-page-2.page2-graphical .stage-flow-card{
+  min-height:0!important;
+  max-height:none!important;
+}
+body.view-mode-on #view-page-2.page2-graphical .stage-flow-wrap{
+  flex:0 0 auto!important;
+  display:block!important;
+  align-items:initial!important;
+  padding-top:10px!important;
+  padding-bottom:8px!important;
+  overflow-x:auto!important;
+  overflow-y:hidden!important;
+}
+body.view-mode-on #view-page-2.page2-graphical .stage-flow-one-row{
+  height:auto!important;
+  align-items:start!important;
+}
+body.view-mode-on #view-page-2.page2-graphical .stage-flow-node{
+  height:auto!important;
+  min-height:142px!important;
+  padding-top:8px!important;
+  padding-bottom:7px!important;
+}
+body.view-mode-on #view-page-2.page2-graphical .priority-graphic-card{
+  height:auto!important;
+  min-height:0!important;
+}
+body.view-mode-on #view-page-2.page2-graphical .priority-graphic-wrap{
+  flex:0 0 auto!important;
+  overflow:hidden!important;
+  padding-bottom:6px!important;
+}
+body.view-mode-on #view-page-2.page2-graphical .priority-table-graphic th,
+body.view-mode-on #view-page-2.page2-graphical .priority-table-graphic td{
+  padding-top:2px!important;
+  padding-bottom:2px!important;
+}
+body.view-mode-on #view-page-2.page2-graphical .priority-table-graphic tbody tr{
+  height:25px!important;
+}
+
+
+/* v31 HARD FIX: Page 2 must never reserve dead vertical space.
+   Normal mode: natural content height. View mode: scroll to page, not to blank area.
+   2B table UI/data remains unchanged. */
+#view-page-2.view-page.page2-graphical,
+body.view-mode-on #view-page-2.view-page.page2-graphical{
+  min-height:0!important;
+  height:auto!important;
+  max-height:none!important;
+  overflow:visible!important;
+  margin-bottom:10px!important;
+  padding-top:0!important;
+  display:grid!important;
+  grid-template-columns:1fr!important;
+  grid-template-rows:auto auto!important;
+  align-content:start!important;
+  align-items:start!important;
+  gap:8px!important;
+}
+#view-page-2.page2-graphical .stage-flow-card,
+#view-page-2.page2-graphical .priority-graphic-card,
+body.view-mode-on #view-page-2.page2-graphical .stage-flow-card,
+body.view-mode-on #view-page-2.page2-graphical .priority-graphic-card{
+  min-height:0!important;
+  height:auto!important;
+  max-height:none!important;
+  flex:0 0 auto!important;
+  margin:0!important;
+}
+#view-page-2.page2-graphical .stage-flow-wrap,
+body.view-mode-on #view-page-2.page2-graphical .stage-flow-wrap{
+  min-height:0!important;
+  height:auto!important;
+  flex:0 0 auto!important;
+  display:block!important;
+  padding-top:10px!important;
+  padding-bottom:8px!important;
+  overflow-x:auto!important;
+  overflow-y:hidden!important;
+}
+#view-page-2.page2-graphical .stage-flow-one-row,
+body.view-mode-on #view-page-2.page2-graphical .stage-flow-one-row{
+  height:auto!important;
+  align-items:start!important;
+}
+#view-page-2.page2-graphical .stage-flow-node,
+body.view-mode-on #view-page-2.page2-graphical .stage-flow-node{
+  height:auto!important;
+  min-height:142px!important;
+}
+#view-page-2.page2-graphical .priority-graphic-wrap,
+body.view-mode-on #view-page-2.page2-graphical .priority-graphic-wrap{
+  min-height:0!important;
+  height:auto!important;
+  flex:0 0 auto!important;
+  overflow:visible!important;
+  padding-bottom:6px!important;
+}
+#view-page-2.page2-graphical .priority-table-graphic,
+body.view-mode-on #view-page-2.page2-graphical .priority-table-graphic{
+  height:auto!important;
+  table-layout:auto!important;
+}
+/* Keep View Mode page 2 out of the global fixed-page rule. */
+body.view-mode-on #view-page-2.view-page{height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important}
+
+
+
+/* v32 FIX: View Mode Page 2 must be isolated and aligned below sticky KPI cards.
+   Normal mode remains natural; Page 2 only contains 2A + 2B in View Mode. */
+body.view-mode-on #view-page-2.view-page.page2-graphical{
+  height:var(--view-h)!important;
+  min-height:var(--view-h)!important;
+  max-height:var(--view-h)!important;
+  overflow:hidden!important;
+  display:grid!important;
+  grid-template-columns:1fr!important;
+  grid-template-rows:minmax(220px,1fr) auto!important;
+  gap:8px!important;
+  align-content:stretch!important;
+  align-items:stretch!important;
+  margin-bottom:18px!important;
+  padding-top:0!important;
+}
+body.view-mode-on #view-page-2.page2-graphical .stage-flow-card{
+  height:100%!important;
+  min-height:0!important;
+  max-height:none!important;
+  display:flex!important;
+  flex-direction:column!important;
+  overflow:hidden!important;
+}
+body.view-mode-on #view-page-2.page2-graphical .stage-flow-wrap{
+  flex:1 1 auto!important;
+  min-height:0!important;
+  height:auto!important;
+  display:flex!important;
+  align-items:stretch!important;
+  padding-top:10px!important;
+  padding-bottom:8px!important;
+  overflow-x:auto!important;
+  overflow-y:hidden!important;
+}
+body.view-mode-on #view-page-2.page2-graphical .stage-flow-one-row{
+  height:100%!important;
+  align-items:stretch!important;
+}
+body.view-mode-on #view-page-2.page2-graphical .stage-flow-node{
+  height:100%!important;
+  min-height:170px!important;
+  padding-top:9px!important;
+  padding-bottom:8px!important;
+}
+body.view-mode-on #view-page-2.page2-graphical .priority-graphic-card{
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  flex:0 0 auto!important;
+  overflow:hidden!important;
+}
+body.view-mode-on #view-page-2.page2-graphical .priority-graphic-wrap{
+  height:auto!important;
+  min-height:0!important;
+  overflow:hidden!important;
+  flex:0 0 auto!important;
+}
+body.view-mode-on #view-page-2.page2-graphical .priority-table-graphic{
+  height:auto!important;
+  table-layout:auto!important;
+}
+body.view-mode-on #view-page-2.page2-graphical .priority-table-graphic th,
+body.view-mode-on #view-page-2.page2-graphical .priority-table-graphic td{
+  padding-top:2px!important;
+  padding-bottom:2px!important;
+}
+body.view-mode-on #view-page-2.page2-graphical .priority-table-graphic tbody tr{
+  height:25px!important;
+}
+
+
+
+/* ─── V35 STABLE FIXES: PAGE 2 / DEPT CLICKS / COMPACT FLOW ───────────── */
+.stage-flow-node .stage-flow-mini{width:100%;margin-top:4px;font-size:7.2px;line-height:1.12;color:#334155;font-weight:800;min-height:18px;display:flex;flex-direction:column;justify-content:center;gap:1px}
+.stage-flow-node .stage-flow-mini .ok{color:#15803d}
+.stage-flow-node .stage-flow-mini .u{color:#7f1d1d;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stage-flow-node .stage-flow-mini .d{color:#1e3a8a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* Page 2 must be one vertical page: 2A then 2B. Do not split 55/45 in view mode. */
+body.view-mode-on #view-page-2.page2-graphical{display:grid!important;grid-template-columns:1fr!important;grid-template-rows:auto auto!important;gap:8px!important;align-items:start!important;overflow:hidden!important}
+body.view-mode-on #view-page-2.page2-graphical .card{height:auto!important;min-height:0!important;overflow:hidden!important;display:flex!important;flex-direction:column!important}
+body.view-mode-on #view-page-2.page2-graphical .stage-flow-card{flex:0 0 auto!important}
+body.view-mode-on #view-page-2.page2-graphical .priority-graphic-card{flex:0 0 auto!important}
+body.view-mode-on #stage-flow-wrap{flex:0 0 auto!important;overflow-x:auto!important;overflow-y:hidden!important;padding-top:10px!important;padding-bottom:8px!important}
+body.view-mode-on #top-stones-wrap{flex:0 0 auto!important;overflow:hidden!important;background:#fff!important}
+body.view-mode-on .priority-table-graphic th, body.view-mode-on .priority-table-graphic td{padding-top:5px!important;padding-bottom:5px!important;line-height:1.15!important}
+body.view-mode-on .priority-table-graphic{font-size:9.2px!important}
+body:not(.view-mode-on) #view-page-2.page2-graphical{height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;margin-bottom:10px!important}
+body:not(.view-mode-on) #view-page-2.page2-graphical .card{height:auto!important;min-height:0!important;max-height:none!important;overflow:hidden!important}
+
+
+
+/* v42 PAGE 4 EXECUTIVE VISUAL REDESIGN */
+#view-page-4 .page4-row{align-items:stretch}
+#view-page-4 .page4-card{border-radius:10px;box-shadow:0 1px 3px rgba(15,23,42,.05);overflow:hidden;display:flex;flex-direction:column}
+#view-page-4 .page4-card>.card-h{background:#0f3567!important;color:#fff!important;border-bottom:0;padding:10px 14px}
+#view-page-4 .page4-card>.card-h .card-t,#view-page-4 .page4-card>.card-h .card-s{color:#fff!important}
+#view-page-4 .page4-card>.card-h .card-s{opacity:.9;font-weight:600}
+#view-page-4 .page4-card .card-b{padding:12px 14px;flex:1;min-height:0}
+#view-page-4 .page4-aging-card .card-b{display:grid;grid-template-rows:auto 1fr auto}
+#view-page-4 .page4-shape-card .card-b{display:grid;grid-template-rows:auto 1fr}
+#view-page-4 .page4-size-card #sz-tbl-wrap{flex:1;min-height:0;display:flex;flex-direction:column}
+.aging-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.aging-chip{border:1px solid #e5e7eb;border-radius:10px;background:#f8fafc;padding:9px 10px;display:flex;align-items:center;gap:8px;min-height:58px}
+.aging-chip.red{background:#fff5f5;border-color:#fecaca}.aging-chip.orange{background:#fffbeb;border-color:#fed7aa}.aging-chip.green{background:#f0fdf4;border-color:#bbf7d0}
+.aging-chip .ico{font-size:21px;line-height:1}.aging-chip .t{font-size:10px;font-weight:900;color:#334155;text-transform:uppercase;letter-spacing:.25px}.aging-chip .v{font-size:20px;font-weight:900;line-height:1;margin-top:2px;font-family:monospace}.aging-chip.red .v{color:#dc2626}.aging-chip.orange .v{color:#d97706}.aging-chip.green .v{color:#059669}
+.aging-bars{display:flex;flex-direction:column;justify-content:space-between;gap:5px;margin-top:4px;flex:1;min-height:0}
+.aging-bars .ag-row{display:grid;grid-template-columns:130px minmax(130px,1fr) 34px;gap:8px;align-items:center;margin-bottom:0}
+.aging-bars .ag-lbl{font-size:11px;text-align:left;white-space:normal;overflow:visible;text-overflow:clip;font-weight:800;color:#0f172a!important}
+.aging-bars .ag-track{height:13px;background:#eef2f7;border-radius:999px;overflow:hidden}.aging-bars .ag-fill{height:100%;border-radius:999px;display:flex;align-items:center;padding-left:8px}.aging-bars .ag-fill span{font-size:9.5px;font-weight:900;color:#fff}.aging-bars .ag-ct{font-size:11px;font-weight:900;color:#0f172a;text-align:right;font-family:monospace}
+.aging-risk-legend{display:flex;gap:10px;align-items:center;justify-content:center;margin-top:12px;font-size:9px;font-weight:800;color:#334155;flex-wrap:wrap}.aging-risk-legend i{display:inline-block;width:9px;height:9px;border-radius:99px;margin-right:4px;vertical-align:-1px}.aging-risk-legend .g{background:#22c55e}.aging-risk-legend .o{background:#f59e0b}.aging-risk-legend .r{background:#ef4444}
+.shape-risk-list{display:flex;flex-direction:column;gap:7px}.shape-risk-row{display:grid;grid-template-columns:24px 86px minmax(150px,1fr) 70px;gap:8px;align-items:center;border-bottom:1px solid #edf2f7;padding:5px 0}.shape-risk-row:last-child{border-bottom:none}.shape-rank{width:22px;height:22px;border-radius:99px;display:flex;align-items:center;justify-content:center;background:#f1f5f9;color:#334155;font-size:10px;font-weight:900}.shape-risk-name{font-size:10.5px;font-weight:900;color:#0f172a;white-space:normal;overflow:visible;text-overflow:clip}.shape-risk-bars{position:relative;height:28px}.shape-risk-track{position:absolute;left:0;right:0;top:5px;height:12px;background:#eef2f7;border-radius:999px;overflow:hidden}.shape-risk-in{height:100%;border-radius:999px}.shape-risk-in.over{background:#ef4444}.shape-risk-in.warn{background:#f59e0b}.shape-risk-in.ok{background:#22c55e}.shape-risk-in.nodata{background:#94a3b8}.shape-risk-capline{position:absolute;left:0;top:20px;height:3px;background:#94a3b8;border-radius:99px}.shape-risk-label{position:absolute;left:0;top:0;transform:translateY(-9px);font-size:8.5px;font-weight:900;color:#0f172a;white-space:nowrap}.shape-risk-gap{text-align:right;font-size:9px;font-weight:900;line-height:1.15}.shape-risk-gap .gap-bad{color:#dc2626}.shape-risk-gap .gap-ok{color:#059669}.shape-risk-gap .ct{color:#0f172a;font-family:monospace;font-size:9px;margin-top:2px}
+.shape-risk-legend{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:9px;font-weight:800;color:#334155;margin-bottom:8px}.shape-risk-legend i{display:inline-block;width:10px;height:8px;border-radius:3px;margin-right:4px}.shape-risk-legend .inc{background:#ef4444}.shape-risk-legend .cap{background:#94a3b8;height:3px;vertical-align:2px}.shape-risk-legend .ok{background:#22c55e}
+.size-card-grid{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:10px;padding:12px 14px;height:100%;align-content:stretch}.size-tile{border:1px solid #dbeafe;background:linear-gradient(180deg,#ffffff,#f8fbff);border-radius:12px;padding:12px;min-height:0;height:100%;box-shadow:0 1px 3px rgba(15,23,42,.04);display:flex;flex-direction:column;justify-content:space-between}.size-tile.fancy{border-color:#ddd6fe;background:linear-gradient(180deg,#fff,#faf5ff)}.size-tile .title{display:flex;align-items:center;gap:8px;margin-bottom:10px;font-size:12px;font-weight:900;color:#0f172a}.size-tile .badge{width:32px;height:32px;border-radius:99px;background:#1d4ed8;color:#fff;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}.size-tile.fancy .badge{background:#7c3aed}.size-line{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px solid #edf2f7;font-size:10.5px}.size-line:last-child{border-bottom:0}.size-line .k{font-weight:700;color:#334155}.size-line .v{font-weight:900;color:#1d4ed8;text-align:right}.size-tile.fancy .size-line .v{color:#7c3aed}.size-ct{font-size:17px!important;font-family:monospace}.pop-export-btn{background:#0f3f7a;color:#fff;border:none;border-radius:6px;padding:5px 10px;font-size:10.5px;font-weight:800;cursor:pointer;font-family:inherit}.pop-export-btn:hover{background:#0b2f5c}
+body.view-mode-on #view-page-4 .page4-card{height:100%;display:flex;flex-direction:column}body.view-mode-on #view-page-4 .page4-card .card-b,body.view-mode-on #view-page-4 #sz-tbl-wrap{flex:1;min-height:0;overflow:auto!important}
+
+
+/* Page 4 executive layout upgrade */
+#view-page-4 .page4-exec-strip{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-bottom:10px}
+#view-page-4 .page4-exec-chip{background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:10px 12px;display:flex;align-items:center;gap:10px;min-height:72px;box-shadow:0 1px 3px rgba(15,23,42,.05)}
+#view-page-4 .page4-exec-chip .x-ico{width:36px;height:36px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;background:#eff6ff;color:#1d4ed8}
+#view-page-4 .page4-exec-chip.red .x-ico{background:#fef2f2;color:#dc2626}#view-page-4 .page4-exec-chip.orange .x-ico{background:#fff7ed;color:#d97706}#view-page-4 .page4-exec-chip.green .x-ico{background:#f0fdf4;color:#059669}#view-page-4 .page4-exec-chip.purple .x-ico{background:#faf5ff;color:#7c3aed}
+#view-page-4 .page4-exec-chip .x-lbl{font-size:9px;font-weight:900;color:#334155;text-transform:uppercase;letter-spacing:.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#view-page-4 .page4-exec-chip .x-val{font-size:20px;font-weight:900;font-family:monospace;line-height:1.05;margin-top:2px;color:#0f172a}
+#view-page-4 .page4-exec-chip.red .x-val{color:#dc2626}#view-page-4 .page4-exec-chip.orange .x-val{color:#d97706}#view-page-4 .page4-exec-chip.green .x-val{color:#059669}#view-page-4 .page4-exec-chip.purple .x-val{color:#7c3aed}
+#view-page-4 .page4-exec-chip .x-sub{font-size:9px;font-weight:700;color:#64748b;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#view-page-4 .page4-card{min-height:0}
+#view-page-4 .page4-aging-card .card-b{grid-template-rows:auto 1fr auto auto!important}
+.aging-bucket-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+.aging-bucket{border:1px solid #e2e8f0;border-radius:9px;padding:8px 10px;display:flex;align-items:center;gap:8px;background:#fff}.aging-bucket.green{background:#f0fdf4;border-color:#bbf7d0}.aging-bucket.orange{background:#fffbeb;border-color:#fed7aa}.aging-bucket.red{background:#fef2f2;border-color:#fecaca}.aging-bucket .bico{font-size:15px}.aging-bucket .bnum{font-size:17px;font-weight:900;font-family:monospace}.aging-bucket.green .bnum{color:#059669}.aging-bucket.orange .bnum{color:#d97706}.aging-bucket.red .bnum{color:#dc2626}.aging-bucket .blbl{font-size:9px;color:#334155;font-weight:900;text-transform:uppercase}.aging-note{border:1px solid #bfdbfe;background:#eff6ff;border-radius:8px;padding:8px 10px;font-size:10px;line-height:1.35;font-weight:700;color:#1e3a8a;margin-top:10px}.shape-note{border:1px solid #fecaca;background:#fff5f5;border-radius:8px;padding:8px 10px;font-size:10px;line-height:1.35;font-weight:700;color:#991b1b;margin-top:8px}.size-note{border:1px solid #bfdbfe;background:#eff6ff;border-radius:8px;padding:8px 10px;font-size:10px;line-height:1.35;font-weight:700;color:#1e3a8a;margin:0 14px 12px}
+.shape-risk-row{grid-template-columns:24px 72px minmax(120px,1fr) 60px 58px!important;gap:7px!important;padding:4px 0!important}.shape-risk-status{font-size:8.5px;font-weight:900;border-radius:999px;padding:4px 6px;text-align:center;line-height:1.1}.shape-risk-status.over{background:#fee2e2;color:#dc2626}.shape-risk-status.warn{background:#ffedd5;color:#d97706}.shape-risk-status.ok{background:#dcfce7;color:#059669}.shape-risk-list{gap:4px!important}.shape-risk-bars{height:24px!important}.shape-risk-name{font-size:10px!important}.shape-risk-gap{font-size:8.5px!important}.shape-risk-gap .ct{font-size:8.5px!important}
+@media(max-width:1300px){#view-page-4 .page4-exec-strip{grid-template-columns:repeat(3,1fr)}}
+body.view-mode-on #view-page-4{overflow:hidden}
+body.view-mode-on #view-page-4 .page4-exec-strip{gap:8px;margin-bottom:8px}
+body.view-mode-on #view-page-4 .page4-exec-chip{min-height:56px;padding:7px 9px}.view-mode-on #view-page-4 .page4-exec-chip .x-ico{width:30px;height:30px;font-size:16px}.view-mode-on #view-page-4 .page4-exec-chip .x-val{font-size:16px}.view-mode-on #view-page-4 .page4-exec-chip .x-sub{font-size:8px}.view-mode-on #view-page-4 .page4-exec-chip .x-lbl{font-size:8px}
+body.view-mode-on #view-page-4 .page4-row{height:calc(100% - 74px)!important;min-height:0!important}
+
+
+/* v45 Page 4 fit refinement: compact normal + view mode, no cut-off */
+#view-page-4 .page4-exec-strip{gap:8px!important;margin-bottom:8px!important}
+#view-page-4 .page4-exec-chip{min-height:54px!important;padding:7px 9px!important;gap:8px!important}
+#view-page-4 .page4-exec-chip .x-ico{width:28px!important;height:28px!important;font-size:15px!important;border-radius:10px!important}
+#view-page-4 .page4-exec-chip .x-lbl{font-size:8px!important;line-height:1.05!important}
+#view-page-4 .page4-exec-chip .x-val{font-size:16px!important;line-height:1!important}
+#view-page-4 .page4-exec-chip .x-sub{font-size:8px!important;line-height:1.05!important}
+#view-page-4 .page4-card>.card-h{padding:8px 12px!important;min-height:34px!important}
+#view-page-4 .page4-card>.card-h .card-t{font-size:12px!important}
+#view-page-4 .page4-card>.card-h .card-s{font-size:9px!important}
+#view-page-4 .page4-card .card-b{padding:8px 10px!important;overflow:hidden!important}
+#view-page-4 .page4-aging-card .card-b{grid-template-rows:auto 1fr auto auto!important}
+.aging-bucket-grid{gap:7px!important;margin-bottom:8px!important}
+.aging-bucket{padding:6px 8px!important;min-height:42px!important;gap:6px!important}
+.aging-bucket .bico{font-size:13px!important}.aging-bucket .bnum{font-size:15px!important}.aging-bucket .blbl{font-size:8px!important;line-height:1.05!important}
+.aging-bars{gap:3px!important;justify-content:space-between!important}
+.aging-bars .ag-row{grid-template-columns:124px minmax(120px,1fr) 28px!important;gap:6px!important}
+.aging-bars .ag-lbl{font-size:10.5px!important}.aging-bars .ag-track{height:11px!important}.aging-bars .ag-fill span{font-size:9px!important}.aging-bars .ag-ct{font-size:10px!important}
+.aging-risk-legend{margin-top:6px!important;font-size:8.5px!important;gap:8px!important}
+.aging-note,.shape-note,.size-note{padding:6px 8px!important;font-size:9px!important;line-height:1.25!important;margin-top:6px!important}
+.shape-risk-legend{font-size:8.5px!important;margin-bottom:5px!important;gap:8px!important}
+.shape-risk-list{gap:2px!important;justify-content:space-between!important;height:100%!important}
+.shape-risk-row{grid-template-columns:22px 72px minmax(110px,1fr) 58px 52px!important;gap:6px!important;padding:2px 0!important;min-height:34px!important}
+.shape-rank{width:20px!important;height:20px!important;font-size:9px!important}.shape-risk-name{font-size:9.3px!important}.shape-risk-bars{height:21px!important}.shape-risk-track{height:10px!important;top:5px!important}.shape-risk-capline{top:18px!important;height:2px!important}.shape-risk-label{font-size:7.7px!important;transform:translateY(-8px)!important}.shape-risk-gap{font-size:8px!important}.shape-risk-gap .ct{font-size:8px!important}.shape-risk-status{font-size:7.5px!important;padding:3px 5px!important}
+#view-page-4 .page4-size-card #sz-tbl-wrap{overflow:hidden!important}
+.size-card-grid{gap:8px!important;padding:10px 12px!important;height:calc(100% - 32px)!important}
+.size-tile{padding:9px 10px!important}.size-tile .title{font-size:11px!important;margin-bottom:6px!important}.size-tile .badge{width:28px!important;height:28px!important;font-size:14px!important}.size-line{font-size:9.5px!important;padding:3px 0!important}.size-ct{font-size:14px!important}
+.size-note{margin:0 12px 10px!important}
+body.view-mode-on #view-page-4{overflow:hidden!important}
+body.view-mode-on #view-page-4 .page4-exec-strip{height:54px!important;margin-bottom:6px!important}
+body.view-mode-on #view-page-4 .page4-row{height:calc(100% - 60px)!important;min-height:0!important;gap:8px!important;overflow:hidden!important}
+body.view-mode-on #view-page-4 .page4-card{height:100%!important;min-height:0!important;overflow:hidden!important}
+body.view-mode-on #view-page-4 .page4-card .card-b,body.view-mode-on #view-page-4 #shape-wrap,body.view-mode-on #view-page-4 #sz-tbl-wrap{overflow:hidden!important}
+
+
+
+/* v46 FIX: Page 2 View Mode must fit completely above the viewport bottom.
+   Scope: View Mode only. Keeps normal mode, data, click behavior, and table design intact. */
+body.view-mode-on #view-page-2.view-page.page2-graphical{
+  height:calc(100vh - var(--nav-h) - 148px)!important;
+  min-height:calc(100vh - var(--nav-h) - 148px)!important;
+  max-height:calc(100vh - var(--nav-h) - 148px)!important;
+  overflow:hidden!important;
+  display:grid!important;
+  grid-template-columns:1fr!important;
+  grid-template-rows:auto 1fr!important;
+  gap:7px!important;
+  align-content:start!important;
+  align-items:stretch!important;
+  margin-bottom:0!important;
+  padding-top:0!important;
+}
+body.view-mode-on #view-page-2.page2-graphical .card-h{
+  min-height:26px!important;
+  padding:5px 10px!important;
+}
+body.view-mode-on #view-page-2.page2-graphical .card-t{font-size:11px!important;line-height:1!important}
+body.view-mode-on #view-page-2.page2-graphical .card-s{font-size:8.4px!important;line-height:1!important}
+body.view-mode-on #view-page-2.page2-graphical .stage-legend-inline{font-size:8.4px!important;gap:8px!important}
+body.view-mode-on #view-page-2.page2-graphical .stage-flow-card{
+  height:auto!important;
+  max-height:178px!important;
+  min-height:0!important;
+  flex:0 0 auto!important;
+}
+body.view-mode-on #stage-flow-wrap,
+body.view-mode-on #view-page-2.page2-graphical .stage-flow-wrap{
+  padding:7px 8px 7px!important;
+  height:auto!important;
+  max-height:145px!important;
+  flex:0 0 auto!important;
+  overflow-x:auto!important;
+  overflow-y:hidden!important;
+}
+body.view-mode-on #view-page-2.page2-graphical .stage-flow-one-row{
+  min-width:1320px!important;
+  height:auto!important;
+  align-items:start!important;
+}
+body.view-mode-on #view-page-2.page2-graphical .stage-flow-node{
+  min-height:121px!important;
+  height:121px!important;
+  padding:5px 4px 5px!important;
+}
+body.view-mode-on #view-page-2.page2-graphical .stage-seq{top:-9px!important;font-size:8px!important;padding:1px 6px!important}
+body.view-mode-on #view-page-2.page2-graphical .stage-icon{width:28px!important;height:28px!important;font-size:14px!important;margin-bottom:4px!important}
+body.view-mode-on #view-page-2.page2-graphical .stage-name{font-size:8.2px!important;line-height:1.05!important;min-height:25px!important;margin-bottom:3px!important}
+body.view-mode-on #view-page-2.page2-graphical .stage-metrics{gap:3px!important;margin-top:4px!important}
+body.view-mode-on #view-page-2.page2-graphical .stage-metric{padding:3px 2px!important;border-radius:5px!important}
+body.view-mode-on #view-page-2.page2-graphical .stage-metric .lbl{font-size:6.6px!important;line-height:1!important}
+body.view-mode-on #view-page-2.page2-graphical .stage-metric .val{font-size:9.6px!important;line-height:1.05!important}
+body.view-mode-on #view-page-2.page2-graphical .stage-status-pill{padding:3px 5px!important;font-size:7.6px!important;margin-top:auto!important}
+body.view-mode-on #view-page-2.page2-graphical .priority-graphic-card{
+  min-height:0!important;
+  height:100%!important;
+  overflow:hidden!important;
+  display:flex!important;
+  flex-direction:column!important;
+}
+body.view-mode-on #view-page-2.page2-graphical .priority-graphic-wrap,
+body.view-mode-on #top-stones-wrap{
+  flex:1 1 auto!important;
+  min-height:0!important;
+  overflow:hidden!important;
+  padding-bottom:0!important;
+}
+body.view-mode-on #view-page-2.page2-graphical .priority-table-graphic{
+  width:100%!important;
+  height:100%!important;
+  table-layout:fixed!important;
+  font-size:8.4px!important;
+}
+body.view-mode-on #view-page-2.page2-graphical .priority-table-graphic thead tr{height:21px!important}
+body.view-mode-on #view-page-2.page2-graphical .priority-table-graphic tbody tr{height:22px!important}
+body.view-mode-on #view-page-2.page2-graphical .priority-table-graphic th,
+body.view-mode-on #view-page-2.page2-graphical .priority-table-graphic td{
+  padding:1px 5px!important;
+  line-height:1!important;
+}
+body.view-mode-on #view-page-2.page2-graphical .rank-badge{width:18px!important;height:18px!important;font-size:8.5px!important}
+body.view-mode-on #view-page-2.page2-graphical .shape-chip{font-size:7px!important;padding:1px 5px!important}
+body.view-mode-on #view-page-2.page2-graphical .value-bar{height:5px!important}
+body.view-mode-on #view-page-2.page2-graphical .value-bar-cell{grid-template-columns:minmax(80px,1fr) 60px!important;gap:5px!important}
+body.view-mode-on #view-page-2.page2-graphical .tp-days-pill{padding:2px 6px!important;font-size:7.5px!important}
+
+
+/* v47 NORMAL MODE SPACE CLEANUP
+   Scope: normal/manual view only. Removes forced slide-height from pages 2-4 so sections stop leaving dead blank space.
+   View Mode rules remain unchanged. */
+body:not(.view-mode-on) #view-page-2,
+body:not(.view-mode-on) #view-page-3,
+body:not(.view-mode-on) #view-page-4{
+  min-height:0!important;
+  height:auto!important;
+  max-height:none!important;
+  overflow:visible!important;
+  margin-bottom:10px!important;
+}
+body:not(.view-mode-on) #view-page-2.page2-graphical{
+  gap:8px!important;
+  align-content:start!important;
+  align-items:start!important;
+}
+body:not(.view-mode-on) #view-page-2.page2-graphical .stage-flow-card,
+body:not(.view-mode-on) #view-page-2.page2-graphical .priority-graphic-card{
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+}
+body:not(.view-mode-on) #view-page-4 .page4-row{
+  height:auto!important;
+  min-height:0!important;
+  align-items:start!important;
+}
+body:not(.view-mode-on) #view-page-4 .page4-card{
+  height:auto!important;
+  min-height:0!important;
+}
+body:not(.view-mode-on) #view-page-4 .page4-card .card-b,
+body:not(.view-mode-on) #view-page-4 #shape-wrap,
+body:not(.view-mode-on) #view-page-4 #sz-tbl-wrap{
+  overflow:visible!important;
+}
+body:not(.view-mode-on) #view-page-4 .size-card-grid{
+  height:auto!important;
+}
+
+
+
+
+/* v48 LAYOUT NORMALIZATION
+   Scope: CSS sizing/layout only. Normal mode uses natural section height; View Mode uses a realistic viewport height.
+   No data, popup, export, or calculation logic changed. */
+:root{
+  --kpi-h:102px;
+  --safe-bottom:38px;
+  --view-h:calc(100vh - var(--nav-h) - var(--kpi-h) - var(--safe-bottom));
+}
+
+/* Normal/manual mode: never reserve slide-height. */
+body:not(.view-mode-on) .view-page{
+  min-height:0!important;
+  height:auto!important;
+  max-height:none!important;
+  overflow:visible!important;
+  margin-bottom:12px!important;
+}
+body:not(.view-mode-on) #view-page-1,
+body:not(.view-mode-on) #view-page-2,
+body:not(.view-mode-on) #view-page-3,
+body:not(.view-mode-on) #view-page-4{
+  min-height:0!important;
+  height:auto!important;
+  max-height:none!important;
+  padding-top:2px!important;
+  overflow:visible!important;
+}
+
+/* Page 2 normal: compact, content-height only. */
+body:not(.view-mode-on) #view-page-2.page2-graphical{
+  display:grid!important;
+  grid-template-columns:1fr!important;
+  gap:8px!important;
+  align-items:start!important;
+  align-content:start!important;
+}
+body:not(.view-mode-on) #view-page-2.page2-graphical .card,
+body:not(.view-mode-on) #view-page-2.page2-graphical .stage-flow-card,
+body:not(.view-mode-on) #view-page-2.page2-graphical .priority-graphic-card,
+body:not(.view-mode-on) #stage-flow-wrap,
+body:not(.view-mode-on) #top-stones-wrap{
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+}
+
+/* Page 4 normal: keep three panels visually equal and fill side panels, so no dead grey blanks. */
+body:not(.view-mode-on) #view-page-4 .page4-row{
+  display:grid!important;
+  grid-template-columns:1fr 1fr 1fr!important;
+  gap:10px!important;
+  align-items:stretch!important;
+  height:auto!important;
+  min-height:0!important;
+  margin-bottom:0!important;
+}
+body:not(.view-mode-on) #view-page-4 .page4-card{
+  height:100%!important;
+  min-height:0!important;
+  display:flex!important;
+  flex-direction:column!important;
+  overflow:hidden!important;
+}
+body:not(.view-mode-on) #view-page-4 .page4-card .card-b,
+body:not(.view-mode-on) #view-page-4 #shape-wrap,
+body:not(.view-mode-on) #view-page-4 #sz-tbl-wrap{
+  flex:1 1 auto!important;
+  min-height:0!important;
+  overflow:hidden!important;
+}
+body:not(.view-mode-on) #view-page-4 .page4-aging-card .card-b{
+  display:grid!important;
+  grid-template-rows:auto 1fr auto auto!important;
+}
+body:not(.view-mode-on) #view-page-4 .aging-bars{
+  min-height:0!important;
+  justify-content:space-between!important;
+}
+body:not(.view-mode-on) #view-page-4 .page4-size-card #sz-tbl-wrap{
+  display:flex!important;
+  flex-direction:column!important;
+}
+body:not(.view-mode-on) #view-page-4 .size-card-grid{
+  flex:1 1 auto!important;
+  height:100%!important;
+  min-height:0!important;
+  display:grid!important;
+  grid-template-columns:1fr 1fr!important;
+  grid-template-rows:1fr 1fr!important;
+  align-content:stretch!important;
+}
+body:not(.view-mode-on) #view-page-4 .size-tile{
+  height:100%!important;
+  min-height:0!important;
+}
+@media(max-width:1100px){
+  body:not(.view-mode-on) #view-page-4 .page4-row{grid-template-columns:1fr!important}
+}
+
+/* View Mode: consistent isolated page height after nav + KPI strip + safety area. */
+body.view-mode-on .view-page{
+  height:var(--view-h)!important;
+  min-height:var(--view-h)!important;
+  max-height:var(--view-h)!important;
+  overflow:hidden!important;
+  margin-bottom:0!important;
+}
+body.view-mode-on #view-page-1,
+body.view-mode-on #view-page-3,
+body.view-mode-on #view-page-4{
+  height:var(--view-h)!important;
+  min-height:var(--view-h)!important;
+  max-height:var(--view-h)!important;
+}
+
+/* Preserve Page 2's existing compact view-mode formula, but make it respect the normalized model if viewport is shorter. */
+body.view-mode-on #view-page-2.view-page.page2-graphical{
+  height:min(var(--view-h), calc(100vh - var(--nav-h) - 148px))!important;
+  min-height:min(var(--view-h), calc(100vh - var(--nav-h) - 148px))!important;
+  max-height:min(var(--view-h), calc(100vh - var(--nav-h) - 148px))!important;
+}
+
+/* Page 4 View Mode fit: summary strip + 3 cards must stay within visible page. */
+body.view-mode-on #view-page-4{
+  display:grid!important;
+  grid-template-rows:auto 1fr!important;
+  gap:6px!important;
+  padding-top:0!important;
+}
+body.view-mode-on #view-page-4 .page4-exec-strip{
+  height:auto!important;
+  min-height:0!important;
+  margin-bottom:0!important;
+  gap:6px!important;
+}
+body.view-mode-on #view-page-4 .page4-exec-chip{
+  min-height:48px!important;
+  padding:6px 8px!important;
+}
+body.view-mode-on #view-page-4 .page4-row{
+  height:auto!important;
+  min-height:0!important;
+  display:grid!important;
+  grid-template-columns:1fr 1fr 1fr!important;
+  gap:8px!important;
+  overflow:hidden!important;
+}
+body.view-mode-on #view-page-4 .page4-card{
+  height:100%!important;
+  min-height:0!important;
+  overflow:hidden!important;
+}
+body.view-mode-on #view-page-4 .page4-card>.card-h{
+  min-height:28px!important;
+  padding:6px 10px!important;
+}
+body.view-mode-on #view-page-4 .page4-card .card-b{
+  padding:7px 9px!important;
+  overflow:hidden!important;
+}
+body.view-mode-on #view-page-4 .shape-risk-row{
+  padding:3px 0!important;
+  gap:6px!important;
+}
+body.view-mode-on #view-page-4 .shape-risk-bars{height:24px!important}
+body.view-mode-on #view-page-4 .shape-risk-track{height:10px!important}
+body.view-mode-on #view-page-4 .size-card-grid{height:100%!important;gap:8px!important}
+body.view-mode-on #view-page-4 .size-tile{padding:9px!important}
+@media(max-width:1100px){
+  body.view-mode-on #view-page-4 .page4-row{grid-template-columns:1fr!important}
+}
+
+
+
+/* v49 VIEW MODE ISOLATION FIX
+   In View Mode, only the active page is displayed. This prevents Page 2 showing Page 3,
+   Page 3 showing Page 4, or any next-page bleed-through at the bottom. Normal mode unchanged. */
+body.view-mode-on .view-page:not(.view-page-active){
+  display:none!important;
+  height:0!important;
+  min-height:0!important;
+  max-height:0!important;
+  margin:0!important;
+  padding:0!important;
+  overflow:hidden!important;
+}
+body.view-mode-on #view-page-1.view-page-active,
+body.view-mode-on #view-page-3.view-page-active{
+  display:flex!important;
+}
+body.view-mode-on #view-page-2.view-page-active{
+  display:grid!important;
+}
+body.view-mode-on #view-page-4.view-page-active{
+  display:grid!important;
+}
+body.view-mode-on .view-page.view-page-active{
+  margin-bottom:0!important;
+  overflow:hidden!important;
+}
+body.view-mode-on #kpi-strip{
+  margin-bottom:8px!important;
+}
+
+
+/* v50 VIEW MODE STATE FIX
+   Final override: view mode is state-based, not scroll-based.
+   Only the active view page is rendered. The global overstock alert is hidden in View Mode
+   so the approved page content has enough vertical space. Normal/manual mode is untouched. */
+body.view-mode-on #alert-wrap{display:none!important;height:0!important;margin:0!important;padding:0!important;overflow:hidden!important}
+body.view-mode-on #app{overflow:hidden!important}
+body.view-mode-on #view-page-1.view-page:not(.view-page-active),
+body.view-mode-on #view-page-1A.view-page:not(.view-page-active),
+body.view-mode-on #view-page-2.view-page:not(.view-page-active),
+body.view-mode-on #view-page-3.view-page:not(.view-page-active),
+body.view-mode-on #view-page-4.view-page:not(.view-page-active){
+  display:none!important;
+  visibility:hidden!important;
+  height:0!important;
+  min-height:0!important;
+  max-height:0!important;
+  margin:0!important;
+  padding:0!important;
+  overflow:hidden!important;
+}
+body.view-mode-on #view-page-1.view-page-active{display:flex!important}
+body.view-mode-on #view-page-1A.view-page-active{display:block!important}
+body.view-mode-on #view-page-1A .card{min-height:0!important}
+body.view-mode-on #view-page-2.view-page-active{display:grid!important}
+body.view-mode-on #view-page-3.view-page-active{display:flex!important}
+body.view-mode-on #view-page-4.view-page-active{display:grid!important}
+body.view-mode-on .view-page.view-page-active{
+  height:var(--view-h)!important;
+  min-height:var(--view-h)!important;
+  max-height:var(--view-h)!important;
+  overflow:hidden!important;
+  margin-bottom:0!important;
+}
+body.view-mode-on #view-page-2.view-page-active.page2-graphical{
+  height:var(--view-h)!important;
+  min-height:var(--view-h)!important;
+  max-height:var(--view-h)!important;
+  grid-template-rows:auto 1fr!important;
+}
+body.view-mode-on #view-page-2.view-page-active.page2-graphical .stage-flow-card{max-height:210px!important;min-height:0!important}
+body.view-mode-on #view-page-2.view-page-active.page2-graphical .stage-flow-node{min-height:132px!important;height:132px!important}
+body.view-mode-on #view-page-2.view-page-active.page2-graphical .priority-graphic-card{min-height:0!important;overflow:hidden!important}
+body.view-mode-on #view-page-2.view-page-active.page2-graphical .priority-graphic-wrap{overflow:hidden!important;min-height:0!important}
+body.view-mode-on #view-page-2.view-page-active.page2-graphical .priority-table-graphic tbody tr{height:28px!important}
+body.view-mode-on #view-page-2.view-page-active.page2-graphical .priority-table-graphic th,
+body.view-mode-on #view-page-2.view-page-active.page2-graphical .priority-table-graphic td{padding-top:5px!important;padding-bottom:5px!important;line-height:1.2!important}
+body.view-mode-on #view-page-2.view-page-active.page2-graphical .priority-table-graphic td{font-weight:600!important}
+body.view-mode-on #view-page-1.view-page-active .card{height:100%!important;overflow:hidden!important}
+body.view-mode-on #view-page-1.view-page-active .card>div[style*="height:430px"]{height:calc(100% - 40px)!important;padding-bottom:6px!important}
+body.view-mode-on #view-page-3.view-page-active .card{height:100%!important;overflow:hidden!important}
+body.view-mode-on #view-page-3.view-page-active .dept-card-grid{overflow:auto!important;min-height:0!important}
+body.view-mode-on #view-page-4.view-page-active{grid-template-rows:auto 1fr!important;gap:6px!important}
+body.view-mode-on #view-page-4.view-page-active .page4-exec-strip{height:auto!important;margin-bottom:0!important}
+body.view-mode-on #view-page-4.view-page-active .page4-row{height:auto!important;min-height:0!important;overflow:hidden!important}
+body.view-mode-on #view-page-4.view-page-active .page4-card{height:100%!important;min-height:0!important;overflow:hidden!important}
+
+
+
+/* v51 VIEW MODE FIXED SHELL
+   Correct rule: nav fixed, KPI fixed inside app shell, one active page below KPI.
+   Normal/manual mode remains unchanged. */
+body.view-mode-on{
+  height:100vh!important;
+  overflow:hidden!important;
+}
+body.view-mode-on #top-nav{
+  display:flex!important;
+  position:fixed!important;
+  top:0!important;left:0!important;right:0!important;
+  height:52px!important;
+  z-index:500!important;
+}
+body.view-mode-on #app{
+  display:flex!important;
+  flex-direction:column!important;
+  position:fixed!important;
+  top:52px!important;left:0!important;right:0!important;bottom:0!important;
+  width:100%!important;max-width:none!important;
+  margin:0!important;
+  padding:8px 14px 10px 14px!important;
+  overflow:hidden!important;
+  background:#eef2f7!important;
+}
+body.view-mode-on .dash-hdr,
+body.view-mode-on #alert-wrap{
+  display:none!important;
+  height:0!important;min-height:0!important;max-height:0!important;
+  margin:0!important;padding:0!important;overflow:hidden!important;
+}
+body.view-mode-on #kpi-strip{
+  position:static!important;
+  top:auto!important;
+  z-index:auto!important;
+  flex:0 0 auto!important;
+  display:grid!important;
+  grid-template-columns:repeat(7,minmax(0,1fr))!important;
+  gap:8px!important;
+  margin:0 0 8px 0!important;
+  padding:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+body.view-mode-on[data-view-page="1A"] #kpi-strip{display:none!important}
+body.view-mode-on .kpi-card{
+  min-height:78px!important;
+  padding:10px 12px!important;
+}
+body.view-mode-on .kpi-icon{width:32px!important;height:32px!important}
+body.view-mode-on .kpi-val{font-size:17px!important}
+body.view-mode-on .kpi-lbl{font-size:9px!important}
+body.view-mode-on .kpi-sub{font-size:8.4px!important}
+body.view-mode-on .view-page{
+  display:none!important;
+  flex:1 1 auto!important;
+  min-height:0!important;
+  height:auto!important;
+  max-height:none!important;
+  width:100%!important;
+  margin:0!important;
+  padding:0!important;
+  overflow:hidden!important;
+}
+body.view-mode-on[data-view-page="1"] #view-page-1{display:flex!important}
+body.view-mode-on[data-view-page="2"] #view-page-2{display:grid!important}
+body.view-mode-on[data-view-page="3"] #view-page-3{display:flex!important}
+body.view-mode-on[data-view-page="4"] #view-page-4{display:grid!important}
+body.view-mode-on .view-page-active{
+  flex:1 1 auto!important;
+  min-height:0!important;
+  overflow:hidden!important;
+}
+body.view-mode-on #view-page-1{flex-direction:column!important}
+body.view-mode-on #view-page-1 .card{height:100%!important;display:flex!important;flex-direction:column!important;overflow:hidden!important}
+body.view-mode-on #view-page-1 .card>div[style*="height:430px"]{height:auto!important;flex:1 1 auto!important;min-height:0!important;padding:8px 16px 12px 16px!important}
+body.view-mode-on #view-page-2{
+  grid-template-columns:1fr!important;
+  grid-template-rows:182px minmax(0,1fr)!important;
+  gap:8px!important;
+}
+body.view-mode-on #view-page-2 .card{min-height:0!important;overflow:hidden!important;display:flex!important;flex-direction:column!important}
+body.view-mode-on #view-page-2 .stage-flow-card{height:182px!important;max-height:182px!important}
+body.view-mode-on #view-page-2 .card-h{min-height:28px!important;padding:6px 10px!important}
+body.view-mode-on #view-page-2 .stage-flow-wrap{flex:1 1 auto!important;min-height:0!important;overflow:hidden!important;padding:9px 8px 7px!important}
+body.view-mode-on #view-page-2 .stage-flow-one-row{height:100%!important;min-width:1280px!important}
+body.view-mode-on #view-page-2 .stage-flow-node{min-height:126px!important;height:126px!important;padding:8px 6px 7px!important}
+body.view-mode-on #view-page-2 .stage-icon{width:27px!important;height:27px!important;font-size:13px!important;margin-bottom:3px!important}
+body.view-mode-on #view-page-2 .stage-name{font-size:8px!important;line-height:1.05!important;min-height:24px!important;margin-bottom:3px!important}
+body.view-mode-on #view-page-2 .stage-metrics{gap:3px!important;margin-top:3px!important}
+body.view-mode-on #view-page-2 .stage-metric{padding:3px 2px!important}
+body.view-mode-on #view-page-2 .stage-metric .lbl{font-size:6.3px!important}
+body.view-mode-on #view-page-2 .stage-metric .val{font-size:9.2px!important}
+body.view-mode-on #view-page-2 .stage-status-pill{font-size:7.2px!important;padding:3px 5px!important}
+body.view-mode-on #view-page-2 .priority-graphic-card{height:auto!important;min-height:0!important}
+body.view-mode-on #top-stones-wrap{flex:1 1 auto!important;min-height:0!important;overflow:hidden!important}
+body.view-mode-on #top-stones-wrap table{height:100%!important;font-size:8.2px!important;table-layout:fixed!important}
+body.view-mode-on #top-stones-wrap th,body.view-mode-on #top-stones-wrap td{padding:1px 6px!important;line-height:1!important}
+body.view-mode-on #top-stones-wrap tbody tr{height:19px!important}
+body.view-mode-on #view-page-3{flex-direction:column!important}
+body.view-mode-on #view-page-3>div{flex:1 1 auto!important;min-height:0!important;margin:0!important;display:flex!important;flex-direction:column!important}
+body.view-mode-on #view-page-3 .card{flex:1 1 auto!important;min-height:0!important;overflow:hidden!important;display:flex!important;flex-direction:column!important}
+body.view-mode-on #view-page-3 .dept-card-grid{flex:1 1 auto!important;min-height:0!important;overflow:auto!important;padding:10px!important}
+body.view-mode-on #view-page-3 .dept-card{min-height:132px!important;padding:10px!important}
+body.view-mode-on #view-page-4{
+  grid-template-rows:auto minmax(0,1fr)!important;
+  gap:7px!important;
+}
+body.view-mode-on #view-page-4 .page4-exec-strip{
+  flex:0 0 auto!important;
+  display:grid!important;
+  grid-template-columns:repeat(6,minmax(0,1fr))!important;
+  gap:7px!important;
+  margin:0!important;
+}
+body.view-mode-on #view-page-4 .page4-exec-chip{min-height:48px!important;padding:5px 8px!important}
+body.view-mode-on #view-page-4 .page4-row{
+  min-height:0!important;
+  height:auto!important;
+  display:grid!important;
+  grid-template-columns:1fr 1fr 1fr!important;
+  gap:8px!important;
+  margin:0!important;
+  overflow:hidden!important;
+}
+body.view-mode-on #view-page-4 .page4-card{height:100%!important;min-height:0!important;overflow:hidden!important;display:flex!important;flex-direction:column!important}
+body.view-mode-on #view-page-4 .page4-card>.card-h{min-height:28px!important;padding:6px 10px!important}
+body.view-mode-on #view-page-4 .page4-card .card-b,
+body.view-mode-on #view-page-4 #shape-wrap,
+body.view-mode-on #view-page-4 #sz-tbl-wrap{flex:1 1 auto!important;min-height:0!important;overflow:hidden!important}
+body.view-mode-on #view-page-4 .shape-risk-row{padding:3px 0!important}
+body.view-mode-on #view-page-4 .size-card-grid{height:100%!important;gap:8px!important}
+body.view-mode-on #view-page-indicator{display:block!important}
+
+
+
+/* v52 VIEW MODE WIDTH FIX
+   Scope: View Mode layout only. Fixes the remaining right-side blank space on Page 2 stage flow and Page 4 panels.
+   Normal mode, data logic, popup/export logic unchanged. */
+body.view-mode-on #app{
+  box-sizing:border-box!important;
+  overflow:hidden!important;
+}
+body.view-mode-on #kpi-strip,
+body.view-mode-on .view-page,
+body.view-mode-on #view-page-2,
+body.view-mode-on #view-page-4,
+body.view-mode-on #view-page-4 .page4-exec-strip,
+body.view-mode-on #view-page-4 .page4-row{
+  width:100%!important;
+  max-width:100%!important;
+  box-sizing:border-box!important;
+}
+
+/* Page 2: make all 15 stage cards distribute across the available width instead of leaving a dead right column. */
+body.view-mode-on #view-page-2 .stage-flow-wrap{
+  overflow:hidden!important;
+  width:100%!important;
+  max-width:100%!important;
+}
+body.view-mode-on #view-page-2 .stage-flow-one-row{
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+  grid-template-columns:repeat(15,minmax(0,1fr))!important;
+  gap:6px!important;
+  box-sizing:border-box!important;
+}
+body.view-mode-on #view-page-2 .stage-flow-node{
+  min-width:0!important;
+  width:auto!important;
+  box-sizing:border-box!important;
+}
+body.view-mode-on #view-page-2 .stage-flow-node:not(:last-child)::after{
+  right:-7px!important;
+}
+
+/* Page 4: force the three executive panels to occupy the full available screen width. */
+body.view-mode-on #view-page-4{
+  width:100%!important;
+  max-width:100%!important;
+  justify-content:stretch!important;
+  align-content:stretch!important;
+}
+body.view-mode-on #view-page-4 .page4-row{
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  justify-content:stretch!important;
+  align-items:stretch!important;
+}
+body.view-mode-on #view-page-4 .page4-card,
+body.view-mode-on #view-page-4 .page4-card>*{
+  min-width:0!important;
+  max-width:100%!important;
+  box-sizing:border-box!important;
+}
+body.view-mode-on #view-page-4 .size-card-grid{
+  width:100%!important;
+  max-width:100%!important;
+  box-sizing:border-box!important;
+}
+
+/* Keep the fixed shell tight: no accidental spacer above KPI row. */
+body.view-mode-on #app::before,
+body.view-mode-on #app::after{
+  content:none!important;
+  display:none!important;
+}
+
+
+
+/* v53 RESPONSIVE LAYOUT FIX
+   Scope: responsiveness/layout only. No data, popup, export, or calculation changes.
+   Fixes: app max-width blank area, page 2 stage-row blank, page 4 right blank, KPI responsiveness. */
+html,body{width:100%!important;max-width:100%!important;overflow-x:hidden!important;box-sizing:border-box!important}
+*,*::before,*::after{box-sizing:border-box}
+#app{width:100%!important;max-width:none!important;margin:0!important;box-sizing:border-box!important}
+.row,.card,.kpi-strip,.view-page{width:100%!important;max-width:100%!important;box-sizing:border-box!important}
+.card{min-width:0!important}
+.card-h,.card-b,.card-bs{min-width:0!important}
+
+/* KPI row: fluid in normal mode, fixed 7-up only when there is enough room. */
+.kpi-strip{grid-template-columns:repeat(7,minmax(0,1fr))!important}
+@media(max-width:1450px){body:not(.view-mode-on) .kpi-strip{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+@media(max-width:900px){body:not(.view-mode-on) .kpi-strip{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:560px){body:not(.view-mode-on) .kpi-strip{grid-template-columns:1fr!important}}
+
+/* Normal mode: keep content natural, but do not cap width at 1600. */
+body:not(.view-mode-on) #app{padding-left:16px!important;padding-right:16px!important}
+body:not(.view-mode-on) .view-page{height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important}
+body:not(.view-mode-on) #view-page-4 .page4-row{width:100%!important;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px!important;align-items:start!important}
+body:not(.view-mode-on) #view-page-4 .page4-card{width:100%!important;min-width:0!important;height:auto!important}
+@media(max-width:1200px){body:not(.view-mode-on) #view-page-4 .page4-row{grid-template-columns:1fr!important}}
+
+/* Stage flow normal: full parent width on desktop; horizontal scroll only on smaller screens. */
+body:not(.view-mode-on) .stage-flow-wrap{width:100%!important;max-width:100%!important;overflow-x:auto!important;overflow-y:hidden!important}
+body:not(.view-mode-on) .stage-flow-one-row{width:100%!important;min-width:1320px!important;max-width:none!important;grid-template-columns:repeat(15,minmax(82px,1fr))!important}
+@media(min-width:1500px){body:not(.view-mode-on) .stage-flow-one-row{min-width:0!important;grid-template-columns:repeat(15,minmax(0,1fr))!important}}
+
+/* View Mode: one responsive screen shell. */
+body.view-mode-on{width:100vw!important;max-width:100vw!important;overflow:hidden!important;background:#eef2f7!important}
+body.view-mode-on #app{left:0!important;right:0!important;width:100vw!important;max-width:100vw!important;padding:8px 14px 10px!important;overflow:hidden!important}
+body.view-mode-on #kpi-strip{width:100%!important;max-width:100%!important;grid-template-columns:repeat(7,minmax(0,1fr))!important;gap:8px!important}
+body.view-mode-on .kpi-card{min-width:0!important;overflow:hidden!important}
+
+/* View Mode active pages: no hidden max-width, no bleed, no accidental right gutters. */
+body.view-mode-on .view-page{width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important;overflow:hidden!important}
+body.view-mode-on .view-page:not(.view-page-active){display:none!important}
+body.view-mode-on[data-view-page="1"] #view-page-1.view-page-active{display:flex!important}
+body.view-mode-on[data-view-page="1A"] #view-page-1A.view-page-active{display:block!important}
+body.view-mode-on[data-view-page="2"] #view-page-2.view-page-active{display:grid!important}
+body.view-mode-on[data-view-page="3"] #view-page-3.view-page-active{display:flex!important}
+body.view-mode-on[data-view-page="4"] #view-page-4.view-page-active{display:grid!important}
+
+/* View Mode Page 2: distribute 15 stage cards across the full row with no right-side blank. */
+body.view-mode-on #view-page-2.view-page-active{grid-template-columns:1fr!important;grid-template-rows:180px minmax(0,1fr)!important;gap:8px!important;align-items:stretch!important;align-content:stretch!important}
+body.view-mode-on #view-page-2 .stage-flow-wrap{width:100%!important;max-width:100%!important;overflow:hidden!important;display:block!important;padding:8px!important}
+body.view-mode-on #view-page-2 .stage-flow-one-row{width:100%!important;min-width:0!important;max-width:100%!important;grid-template-columns:repeat(15,minmax(0,1fr))!important;gap:6px!important}
+body.view-mode-on #view-page-2 .stage-flow-node{min-width:0!important;width:auto!important;height:124px!important;min-height:124px!important;padding:7px 5px!important}
+body.view-mode-on #view-page-2 .stage-flow-node:not(:last-child)::after{right:-7px!important}
+body.view-mode-on #view-page-2 .stage-name{font-size:7.8px!important;line-height:1.05!important;min-height:22px!important}
+body.view-mode-on #view-page-2 .stage-icon{width:26px!important;height:26px!important;font-size:13px!important}
+body.view-mode-on #view-page-2 .stage-metric .lbl{font-size:6.1px!important}
+body.view-mode-on #view-page-2 .stage-metric .val{font-size:9px!important}
+body.view-mode-on #view-page-2 .stage-status-pill{font-size:7px!important;padding:3px 4px!important}
+body.view-mode-on #view-page-2 .priority-table-graphic{width:100%!important;max-width:100%!important;table-layout:fixed!important}
+body.view-mode-on #view-page-2 #top-stones-wrap{width:100%!important;max-width:100%!important;overflow:hidden!important}
+
+/* View Mode Page 4: full-width responsive 3-panel layout, no dead right gutter. */
+body.view-mode-on #view-page-4.view-page-active{grid-template-columns:1fr!important;grid-template-rows:auto minmax(0,1fr)!important;gap:7px!important;width:100%!important;max-width:100%!important;align-content:stretch!important}
+body.view-mode-on #view-page-4 .page4-exec-strip{width:100%!important;max-width:100%!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:7px!important;margin:0!important}
+body.view-mode-on #view-page-4 .page4-row{width:100%!important;max-width:100%!important;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;margin:0!important;min-width:0!important;align-items:stretch!important}
+body.view-mode-on #view-page-4 .page4-card{width:100%!important;max-width:100%!important;min-width:0!important;height:100%!important;overflow:hidden!important}
+body.view-mode-on #view-page-4 .size-card-grid{width:100%!important;max-width:100%!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;padding:10px!important}
+body.view-mode-on #view-page-4 .size-tile{min-width:0!important;overflow:hidden!important}
+
+/* Smaller display fallback: keep readable instead of forcing broken desktop layout. */
+@media(max-width:1366px){
+  body.view-mode-on #kpi-strip{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+  body.view-mode-on #view-page-2.view-page-active{grid-template-rows:auto minmax(0,1fr)!important}
+  body.view-mode-on #view-page-2 .stage-flow-wrap{overflow-x:auto!important}
+  body.view-mode-on #view-page-2 .stage-flow-one-row{min-width:1320px!important;max-width:none!important;grid-template-columns:repeat(15,minmax(82px,1fr))!important}
+  body.view-mode-on #view-page-4 .page4-exec-strip{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+  body.view-mode-on #view-page-4 .page4-row{grid-template-columns:1fr!important;overflow:auto!important}
+}
+
+
+
+/* v54: normal-mode Page 4 spacing + mobile responsive cleanup. View Mode rules intentionally untouched. */
+body:not(.view-mode-on) #view-page-4 .page4-row{
+  align-items:start!important;
+}
+body:not(.view-mode-on) #view-page-4 .page4-card{
+  height:auto!important;
+  min-height:0!important;
+  display:flex!important;
+  flex-direction:column!important;
+}
+body:not(.view-mode-on) #view-page-4 .page4-card .card-b,
+body:not(.view-mode-on) #view-page-4 #sz-tbl-wrap{
+  flex:0 0 auto!important;
+  height:auto!important;
+  min-height:0!important;
+  overflow:visible!important;
+}
+body:not(.view-mode-on) #view-page-4 .size-card-grid{
+  height:auto!important;
+  grid-template-rows:auto auto!important;
+  align-content:start!important;
+}
+body:not(.view-mode-on) #view-page-4 .size-tile{
+  height:auto!important;
+  min-height:150px!important;
+}
+body:not(.view-mode-on) #view-page-4 .aging-bars{
+  flex:0 0 auto!important;
+  justify-content:flex-start!important;
+}
+
+@media(max-width:700px){
+  body{font-size:11px!important;}
+  #top-nav{
+    height:auto!important;
+    min-height:52px!important;
+    padding:8px 10px!important;
+    gap:8px!important;
+    align-items:center!important;
+    overflow:hidden!important;
+  }
+  .nav-l{gap:8px!important;min-width:0!important;flex:1 1 auto!important;}
+  .nav-diamond{font-size:18px!important;flex:0 0 auto!important;}
+  .nav-title{
+    font-size:13px!important;
+    line-height:1.15!important;
+    max-width:150px!important;
+    white-space:normal!important;
+    overflow:hidden!important;
+  }
+  .nav-sub{display:none!important;}
+  .nav-r{
+    gap:6px!important;
+    flex:0 0 auto!important;
+    max-width:48vw!important;
+    overflow-x:auto!important;
+    padding-bottom:2px!important;
+  }
+  .n-btn{padding:6px 8px!important;font-size:10px!important;border-radius:6px!important;}
+  #nav-meta{display:none!important;}
+  #folder-popup{min-width:min(94vw,420px)!important;right:-6px!important;}
+  #app{padding:10px 10px!important;width:100%!important;max-width:none!important;overflow-x:hidden!important;}
+  .kpi-strip{grid-template-columns:1fr!important;gap:8px!important;}
+  .kpi-card{padding:12px 14px!important;min-height:82px!important;}
+  .kpi-lbl,.kpi-sub{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;}
+  .alert{padding:10px 12px!important;align-items:flex-start!important;}
+  .card-h{align-items:flex-start!important;gap:6px!important;}
+  .status-legend{width:100%!important;justify-content:flex-start!important;gap:10px!important;flex-wrap:wrap!important;}
+  #view-page-1 .card>div[style*="height:430px"]{
+    overflow-x:auto!important;
+    overflow-y:hidden!important;
+    padding:10px 10px 18px 10px!important;
+    height:420px!important;
+  }
+  #ch-pipeline{min-width:900px!important;}
+  .stage-flow-wrap{overflow-x:auto!important;overflow-y:hidden!important;}
+  .stage-flow-one-row{min-width:1180px!important;}
+  .priority-graphic-wrap{overflow-x:auto!important;}
+  .priority-table-graphic{min-width:760px!important;}
+  .dept-card-grid{grid-template-columns:1fr!important;}
+  #view-page-4 .page4-exec-strip{grid-template-columns:1fr!important;gap:8px!important;}
+  #view-page-4 .page4-row{grid-template-columns:1fr!important;gap:10px!important;}
+  #view-page-4 .page4-exec-chip{min-height:56px!important;}
+  #view-page-4 .aging-bucket-grid{grid-template-columns:1fr!important;}
+  #view-page-4 .aging-bars .ag-row{grid-template-columns:112px minmax(170px,1fr) 32px!important;}
+  #view-page-4 .shape-risk-row{grid-template-columns:22px 70px minmax(190px,1fr) 62px 58px!important;min-width:520px!important;}
+  #shape-wrap{overflow-x:auto!important;}
+  #view-page-4 .size-card-grid{grid-template-columns:1fr!important;grid-template-rows:auto!important;}
+  #view-page-4 .size-tile{min-height:140px!important;}
+}
+
+@media(min-width:701px) and (max-width:1100px){
+  #view-page-1 .card>div[style*="height:430px"]{overflow-x:auto!important;}
+  #ch-pipeline{min-width:1050px!important;}
+  #view-page-4 .page4-exec-strip{grid-template-columns:repeat(2,minmax(0,1fr))!important;}
+}
+
+
+
+/* v55: NORMAL MODE Page 4 blank-space fix only.
+   View Mode untouched. This makes the three Page 4 panels share the same row height
+   and stretches WIP/Size content inside their cards, removing the grey dead blocks. */
+body:not(.view-mode-on) #view-page-4 .page4-row{
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  gap:10px!important;
+  align-items:stretch!important;
+  height:auto!important;
+  min-height:0!important;
+  margin-bottom:0!important;
+}
+body:not(.view-mode-on) #view-page-4 .page4-card{
+  height:100%!important;
+  min-height:0!important;
+  display:flex!important;
+  flex-direction:column!important;
+  overflow:hidden!important;
+}
+body:not(.view-mode-on) #view-page-4 .page4-card .card-b{
+  flex:1 1 auto!important;
+  min-height:0!important;
+  height:auto!important;
+  overflow:hidden!important;
+}
+body:not(.view-mode-on) #view-page-4 .page4-aging-card .card-b{
+  display:grid!important;
+  grid-template-rows:auto 1fr auto auto!important;
+}
+body:not(.view-mode-on) #view-page-4 .aging-bars{
+  flex:1 1 auto!important;
+  min-height:0!important;
+  justify-content:space-between!important;
+}
+body:not(.view-mode-on) #view-page-4 .page4-size-card #sz-tbl-wrap{
+  flex:1 1 auto!important;
+  min-height:0!important;
+  height:100%!important;
+  display:flex!important;
+  flex-direction:column!important;
+  overflow:hidden!important;
+}
+body:not(.view-mode-on) #view-page-4 .size-card-grid{
+  flex:1 1 auto!important;
+  height:100%!important;
+  min-height:0!important;
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  grid-template-rows:repeat(2,minmax(0,1fr))!important;
+  align-content:stretch!important;
+}
+body:not(.view-mode-on) #view-page-4 .size-tile{
+  height:100%!important;
+  min-height:0!important;
+}
+@media(max-width:1100px){
+  body:not(.view-mode-on) #view-page-4 .page4-row{grid-template-columns:1fr!important;align-items:start!important;}
+  body:not(.view-mode-on) #view-page-4 .page4-card{height:auto!important;}
+  body:not(.view-mode-on) #view-page-4 .page4-card .card-b,
+  body:not(.view-mode-on) #view-page-4 #sz-tbl-wrap{overflow:visible!important;height:auto!important;}
+}
+
+
+
+/* v58: timestamp stays in normal mode; overstock alert remains hidden in View Mode unless explicitly approved. */
+#refresh-strip{display:flex;justify-content:flex-end;align-items:center;margin:-4px 0 8px 0;font-size:10px;font-weight:800;color:#334155;gap:6px}
+#refresh-strip .live-dot{width:7px;height:7px}
+body.view-mode-on #refresh-strip{display:none!important}
+body.view-mode-on .view-page.view-page-active{height:calc(100vh - 52px - var(--kpi-h) - 42px)!important;min-height:0!important;max-height:calc(100vh - 52px - var(--kpi-h) - 42px)!important}
+@media(max-width:700px){#refresh-strip{justify-content:flex-start;font-size:9px;margin:0 0 8px 0}}
+
+
+/* v60: Page 2A same flow-card UI, changed info only: total stock, coverage, upstream, downstream */
+.stage-flow-node .stage-metric .lbl{font-size:6.4px!important;letter-spacing:0!important;white-space:nowrap}
+.stage-flow-node .stage-flow-mini{min-height:26px!important;margin-top:4px!important}
+.stage-flow-node .stage-flow-mini b{font-weight:900;color:#334155}
+body.view-mode-on #view-page-2 .stage-flow-node .stage-flow-mini{font-size:6.4px!important;line-height:1.08!important;min-height:23px!important;margin-top:3px!important}
+body.view-mode-on #view-page-2 .stage-flow-node .stage-metric .lbl{font-size:5.9px!important}
+body.view-mode-on #view-page-2 .stage-flow-node .stage-metric .val{font-size:8.8px!important}
+
+
+/* v62 Page 2 card readability cleanup: same flow UI, compact readable information only */
+.stage-flow-node .stage-metrics-coverage{grid-template-columns:1fr 1fr!important;gap:4px!important;margin-top:6px!important}
+.stage-flow-node .stage-metrics-coverage .stage-metric{padding:4px 2px!important;border-radius:7px!important;background:rgba(255,255,255,.82)!important}
+.stage-flow-node .stage-metrics-coverage .lbl{font-size:6.8px!important;letter-spacing:0!important;white-space:nowrap!important;color:#64748b!important}
+.stage-flow-node .stage-metrics-coverage .val{font-size:10px!important;line-height:1.05!important;color:#0f172a!important}
+.stage-flow-node .stage-metrics-coverage .stage-metric:nth-child(2) .val{color:#0f766e!important}
+.stage-flow-node .stage-flow-mini{width:100%;margin-top:6px!important;font-size:7.6px!important;line-height:1.15!important;color:#334155;font-weight:800;min-height:24px!important;display:flex;flex-direction:column;justify-content:center;gap:2px;text-align:left!important}
+.stage-flow-node .stage-flow-mini b{font-weight:900;color:#334155!important}
+.stage-flow-node .stage-flow-mini .u{color:#7f1d1d;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stage-flow-node .stage-flow-mini .d{color:#1e3a8a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body:not(.view-mode-on) #view-page-2 .stage-flow-node{min-height:132px!important;height:132px!important;padding:7px 6px!important;justify-content:flex-start!important}
+body:not(.view-mode-on) #view-page-2 .stage-flow-card{height:auto!important;min-height:0!important}
+body:not(.view-mode-on) #view-page-2 .stage-flow-wrap{padding-top:15px!important;padding-bottom:10px!important}
+body.view-mode-on #view-page-2 .stage-flow-node{height:132px!important;min-height:132px!important;padding:7px 5px!important}
+body.view-mode-on #view-page-2 .stage-metrics-coverage{gap:3px!important;margin-top:4px!important}
+body.view-mode-on #view-page-2 .stage-metrics-coverage .stage-metric{padding:3px 2px!important}
+body.view-mode-on #view-page-2 .stage-metrics-coverage .lbl{font-size:6.3px!important}
+body.view-mode-on #view-page-2 .stage-metrics-coverage .val{font-size:9.4px!important}
+body.view-mode-on #view-page-2 .stage-flow-mini{font-size:6.7px!important;line-height:1.08!important;min-height:20px!important;margin-top:4px!important;gap:1px!important}
+@media(max-width:720px){.stage-flow-node .stage-flow-mini{font-size:7.2px!important}.stage-flow-node .stage-metrics-coverage .val{font-size:9.8px!important}}
+
+
+/* v63 Page 2A clean card content: Dept Name + Total Stock + Coverage + compact upstream/downstream flow */
+.stage-flow-node .stage-flow-mini{display:none!important}
+.stage-flow-node .stage-metrics-coverage{grid-template-columns:1fr 1fr!important;gap:5px!important;margin-top:7px!important;width:100%!important}
+.stage-flow-node .stage-metrics-coverage .stage-metric{padding:5px 2px!important;border-radius:8px!important;background:rgba(255,255,255,.9)!important;border:1px solid rgba(203,213,225,.9)!important}
+.stage-flow-node .stage-metrics-coverage .lbl{font-size:6.8px!important;letter-spacing:.1px!important;white-space:nowrap!important;color:#475569!important;text-transform:uppercase!important}
+.stage-flow-node .stage-metrics-coverage .val{font-size:10.6px!important;line-height:1.05!important;color:#0f172a!important;font-weight:900!important}
+.stage-flow-node .stage-metrics-coverage .stage-metric:nth-child(2) .val{color:#0f766e!important}
+.stage-flow-path{width:100%;margin-top:7px;padding:4px 5px;border-radius:8px;background:#f8fafc;border:1px solid #dbeafe;color:#0f3f7a;font-size:7.6px;font-weight:900;line-height:1.1;display:flex;align-items:center;justify-content:center;gap:4px;min-height:24px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stage-flow-path span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block;max-width:43%}
+.stage-flow-path b{color:#64748b;font-size:9px;line-height:1;flex:0 0 auto}
+body:not(.view-mode-on) #view-page-2 .stage-flow-node{min-height:128px!important;height:128px!important;padding:7px 6px!important;justify-content:flex-start!important}
+body.view-mode-on #view-page-2 .stage-flow-node{height:128px!important;min-height:128px!important;padding:7px 5px!important}
+body.view-mode-on #view-page-2 .stage-flow-path{font-size:7px!important;min-height:22px!important;margin-top:5px!important;padding:3px 4px!important}
+body.view-mode-on #view-page-2 .stage-metrics-coverage{gap:4px!important;margin-top:5px!important}
+body.view-mode-on #view-page-2 .stage-metrics-coverage .stage-metric{padding:3px 2px!important}
+body.view-mode-on #view-page-2 .stage-metrics-coverage .lbl{font-size:6.2px!important}
+body.view-mode-on #view-page-2 .stage-metrics-coverage .val{font-size:9.8px!important}
+@media(max-width:720px){.stage-flow-path{font-size:7px!important}.stage-flow-node .stage-metrics-coverage .val{font-size:10px!important}}
+
+
+/* v66: 3A workflow carousel redesign only.
+   Approved design: wider lower cards, 5-7 visible, status-colored borders, no icons, infinite one-way carousel. */
+#view-page-2.page2-graphical .stage-flow-card{
+  overflow:hidden!important;
+}
+#view-page-2.page2-graphical .stage-flow-wrap{
+  overflow-x:auto!important;
+  overflow-y:hidden!important;
+  scroll-behavior:auto!important;
+  padding:22px 14px 14px!important;
+  scrollbar-width:thin!important;
+  scroll-snap-type:none!important;
+}
+#view-page-2.page2-graphical .stage-flow-wrap::-webkit-scrollbar{height:7px}
+#view-page-2.page2-graphical .stage-flow-wrap::-webkit-scrollbar-track{background:#eef2f7;border-radius:999px}
+#view-page-2.page2-graphical .stage-flow-wrap::-webkit-scrollbar-thumb{background:#94a3b8;border-radius:999px}
+#view-page-2.page2-graphical .stage-flow-one-row{
+  display:grid!important;
+  grid-auto-flow:column!important;
+  grid-auto-columns:clamp(210px,14vw,248px)!important;
+  grid-template-columns:none!important;
+  width:max-content!important;
+  min-width:max-content!important;
+  max-width:none!important;
+  gap:18px!important;
+  align-items:stretch!important;
+}
+#view-page-2.page2-graphical .stage-flow-node{
+  width:clamp(210px,14vw,248px)!important;
+  min-width:clamp(210px,14vw,248px)!important;
+  height:226px!important;
+  min-height:226px!important;
+  padding:22px 14px 13px!important;
+  border-radius:13px!important;
+  align-items:stretch!important;
+  text-align:left!important;
+  justify-content:flex-start!important;
+  background:linear-gradient(180deg,#ffffff 0%,#fbfdff 100%)!important;
+  box-shadow:0 2px 9px rgba(15,23,42,.075)!important;
+  border:1.5px solid #dbe4ef!important;
+  border-left-width:1.5px!important;
+}
+#view-page-2.page2-graphical .stage-flow-node.normal{border-color:#86efac!important;background:linear-gradient(180deg,#ffffff 0%,#f7fffb 100%)!important}
+#view-page-2.page2-graphical .stage-flow-node.warn{border-color:#f59e0b!important;background:linear-gradient(180deg,#ffffff 0%,#fffaf0 100%)!important}
+#view-page-2.page2-graphical .stage-flow-node.over{border-color:#f87171!important;background:linear-gradient(180deg,#ffffff 0%,#fff7f7 100%)!important}
+#view-page-2.page2-graphical .stage-flow-node:hover{transform:translateY(-2px)!important;box-shadow:0 10px 20px rgba(15,23,42,.13)!important;border-color:#3b82f6!important}
+#view-page-2.page2-graphical .stage-flow-node:not(:last-child)::after{
+  content:'➜'!important;
+  right:-18px!important;
+  top:50%!important;
+  transform:translateY(-50%)!important;
+  font-size:21px!important;
+  font-weight:900!important;
+  color:#3b82f6!important;
+  z-index:3!important;
+}
+#view-page-2.page2-graphical .stage-flow-node.stage-clone{pointer-events:auto}
+#view-page-2.page2-graphical .stage-icon,
+#view-page-2.page2-graphical .stage-status-pill,
+#view-page-2.page2-graphical .stage-metrics,
+#view-page-2.page2-graphical .stage-flow-mini,
+#view-page-2.page2-graphical .stage-flow-path{
+  display:none!important;
+}
+#view-page-2.page2-graphical .stage-seq{
+  display:flex!important;
+  top:-12px!important;
+  left:50%!important;
+  transform:translateX(-50%)!important;
+  width:24px!important;
+  height:24px!important;
+  padding:0!important;
+  border-radius:999px!important;
+  background:#020617!important;
+  color:#fff!important;
+  border:2px solid #fff!important;
+  box-shadow:0 2px 6px rgba(15,23,42,.24)!important;
+  font-size:10px!important;
+  font-weight:900!important;
+  align-items:center!important;
+  justify-content:center!important;
+}
+#view-page-2.page2-graphical .stage-name{
+  display:flex!important;
+  font-size:13px!important;
+  line-height:1.16!important;
+  min-height:38px!important;
+  margin:0 0 12px!important;
+  text-align:center!important;
+  align-items:center!important;
+  justify-content:center!important;
+  color:#0f172a!important;
+  font-weight:900!important;
+}
+#view-page-2.page2-graphical .stage-card-divider{height:1px;background:#e2e8f0;margin:0 0 10px;width:100%}
+#view-page-2.page2-graphical .stage-data-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;color:#0f3f7a;font-weight:800}
+#view-page-2.page2-graphical .stage-data-row .k{font-size:10.2px;color:#1e3a8a;font-weight:800;white-space:nowrap}
+#view-page-2.page2-graphical .stage-data-row .v{font-size:14px;color:#0f172a;font-weight:900;font-family:monospace;text-align:right;white-space:nowrap}
+#view-page-2.page2-graphical .stage-data-row.coverage .v{color:#0f766e}
+#view-page-2.page2-graphical .stage-flow-detail{margin-top:10px;padding-top:9px;border-top:1px solid #e2e8f0;display:grid;grid-template-columns:1fr;gap:7px}
+#view-page-2.page2-graphical .stage-flow-detail .flow-label{display:block;font-size:9.2px;font-weight:800;color:#31527a;margin-bottom:2px}
+#view-page-2.page2-graphical .stage-flow-detail .flow-value{display:block;font-size:11px;line-height:1.17;color:#0f172a;font-weight:900;white-space:normal;overflow:visible;text-overflow:clip;word-break:normal;overflow-wrap:anywhere}
+#view-page-2.page2-graphical .stage-flow-wrap.is-paused{scroll-behavior:auto!important}
+body.view-mode-on #view-page-2.page2-graphical .stage-flow-card{height:252px!important;max-height:252px!important}
+body.view-mode-on #view-page-2.page2-graphical .stage-flow-wrap{padding:20px 14px 12px!important;overflow-x:auto!important;overflow-y:hidden!important}
+body.view-mode-on #view-page-2.page2-graphical .stage-flow-one-row{grid-auto-columns:clamp(205px,14vw,238px)!important;min-width:max-content!important;width:max-content!important;gap:16px!important}
+body.view-mode-on #view-page-2.page2-graphical .stage-flow-node{width:clamp(205px,14vw,238px)!important;min-width:clamp(205px,14vw,238px)!important;height:210px!important;min-height:210px!important;padding:20px 13px 12px!important}
+body.view-mode-on #view-page-2.page2-graphical .stage-name{font-size:12.2px!important;min-height:34px!important;margin-bottom:10px!important}
+body.view-mode-on #view-page-2.page2-graphical .stage-data-row{margin-bottom:6px!important}
+body.view-mode-on #view-page-2.page2-graphical .stage-data-row .k{font-size:9.5px!important}
+body.view-mode-on #view-page-2.page2-graphical .stage-data-row .v{font-size:12.8px!important}
+body.view-mode-on #view-page-2.page2-graphical .stage-flow-detail{margin-top:8px!important;padding-top:8px!important;gap:5px!important}
+body.view-mode-on #view-page-2.page2-graphical .stage-flow-detail .flow-label{font-size:8.6px!important}
+body.view-mode-on #view-page-2.page2-graphical .stage-flow-detail .flow-value{font-size:10px!important;line-height:1.12!important}
+@media(max-width:900px){
+  #view-page-2.page2-graphical .stage-flow-one-row{grid-auto-columns:210px!important}
+  #view-page-2.page2-graphical .stage-flow-node{width:210px!important;min-width:210px!important}
+}
+
+
+/* --- 2D FLOWCHART CSS --- */
+#view-page-1A { margin-bottom: 10px; }
+.board-2d {
+  position: relative;
+  width: 100%;
+  min-width: 1200px;
+  height: 850px;
+  background: #f8fafc;
+  background-image: radial-gradient(#e2e8f0 1px, transparent 1px);
+  background-size: 20px 20px;
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+.paths-2d {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+@keyframes nodePop {
+  0% { transform: translate(-50%, -50%) scale(0.5); opacity: 0; }
+  70% { transform: translate(-50%, -50%) scale(1.05); opacity: 1; }
+  100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+}
+
+@-webkit-keyframes flowDash {
+  from { stroke-dashoffset: 20; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes flowDash {
+  from { stroke-dashoffset: 20; }
+  to { stroke-dashoffset: 0; }
+}
+.animated-flow-path {
+  stroke-dasharray: 10, 10;
+  -webkit-animation: flowDash 1s linear infinite;
+  animation: flowDash 1s linear infinite;
+}
+
+.node-2d {
+  position: absolute;
+  width: 195px;
+  height: 72px;
+  background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(15, 23, 42, 0.05), inset 0 1px 0 rgba(255,255,255,1);
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  text-align: left;
+  z-index: 2;
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  padding: 0;
+  overflow: hidden;
+  animation: nodePop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+}
+
+.node-2d:hover {
+  transform: translate(-50%, -55%) scale(1.05);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  z-index: 4;
+}
+
+.badge-2d {
+  position: absolute;
+  top: -8px;
+  left: -8px;
+  width: 22px;
+  height: 22px;
+  background: #2563eb;
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 800;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #ffffff;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  z-index: 3;
+}
+
+.node-left {
+  width: 75px;
+  background: transparent;
+  border-right: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.icon-wrap {
+  width: 68px; height: 68px;
+  display: flex; align-items: center; justify-content: center;
+}
+.icon-wrap img, .icon-wrap svg { 
+  width: 42px; height: 42px; object-fit: contain;
+  mix-blend-mode: multiply;
+  filter: contrast(1.15) brightness(1.05);
+}
+
+.node-right {
+  flex: 1;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0; /* for text truncation */
+}
+
+.node-title {
+  font-size: 11px;
+  font-weight: 800;
+  color: #1e293b;
+  line-height: 1.3;
+  text-transform: uppercase;
+  letter-spacing: 0.2px;
+  white-space: normal;
+  word-break: break-word;
+}
+
+.node-metrics {
+  display: flex;
+  justify-content: space-between;
+  gap: 4px;
+}
+.metric { display: flex; flex-direction: column; }
+.m-lbl { font-size: 7px; font-weight: 700; color: #64748b; text-transform: uppercase; margin-bottom: 2px; letter-spacing: 0.4px;}
+.m-val { font-size: 9px; font-weight: 800; color: #0f172a; font-family: "Inter", monospace; }
+.m-money { color: #d97706; }
+.m-wait { color: #10b981; }
+
+/* --- END 2D FLOWCHART CSS --- */
+
+
+/* v67: 3A usability fix only.
+   Adds visible upstream/downstream rows, hides horizontal scrollbar,
+   and fixes bottom trimming in both normal mode and view mode. */
+#view-page-2.page2-graphical .stage-flow-card{
+  overflow:hidden!important;
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+}
+#view-page-2.page2-graphical .stage-flow-wrap{
+  overflow-x:auto!important;
+  overflow-y:hidden!important;
+  scroll-behavior:auto!important;
+  scrollbar-width:none!important;
+  -ms-overflow-style:none!important;
+  padding:22px 14px 18px!important;
+  min-height:286px!important;
+}
+#view-page-2.page2-graphical .stage-flow-wrap::-webkit-scrollbar{
+  width:0!important;
+  height:0!important;
+  display:none!important;
+}
+#view-page-2.page2-graphical .stage-flow-one-row{
+  display:grid!important;
+  grid-auto-flow:column!important;
+  grid-auto-columns:clamp(240px,16vw,270px)!important;
+  width:max-content!important;
+  min-width:max-content!important;
+  gap:20px!important;
+  align-items:stretch!important;
+}
+#view-page-2.page2-graphical .stage-flow-node{
+  width:clamp(240px,16vw,270px)!important;
+  min-width:clamp(240px,16vw,270px)!important;
+  height:250px!important;
+  min-height:250px!important;
+  padding:18px 14px 14px!important;
+}
+#view-page-2.page2-graphical .stage-name{
+  min-height:44px!important;
+  margin:0 0 10px!important;
+  font-size:14px!important;
+  line-height:1.16!important;
+}
+#view-page-2.page2-graphical .stage-data-row{
+  margin-bottom:7px!important;
+}
+#view-page-2.page2-graphical .stage-data-row .k{
+  font-size:10.4px!important;
+}
+#view-page-2.page2-graphical .stage-data-row .v{
+  font-size:14px!important;
+}
+#view-page-2.page2-graphical .stage-flow-detail{
+  margin-top:8px!important;
+  padding-top:8px!important;
+  gap:6px!important;
+}
+#view-page-2.page2-graphical .stage-flow-detail .flow-label{
+  display:block!important;
+  font-size:9px!important;
+  margin-bottom:2px!important;
+}
+#view-page-2.page2-graphical .stage-flow-detail .flow-value{
+  display:block!important;
+  font-size:10.6px!important;
+  line-height:1.18!important;
+  white-space:normal!important;
+  overflow:visible!important;
+  text-overflow:clip!important;
+  overflow-wrap:anywhere!important;
+  word-break:break-word!important;
+}
+body.view-mode-on #view-page-2.page2-graphical .stage-flow-card{
+  height:auto!important;
+  min-height:338px!important;
+  max-height:none!important;
+}
+body.view-mode-on #view-page-2.page2-graphical .stage-flow-wrap{
+  overflow-x:auto!important;
+  overflow-y:hidden!important;
+  scrollbar-width:none!important;
+  -ms-overflow-style:none!important;
+  padding:18px 14px 16px!important;
+  min-height:278px!important;
+}
+body.view-mode-on #view-page-2.page2-graphical .stage-flow-wrap::-webkit-scrollbar{
+  width:0!important;
+  height:0!important;
+  display:none!important;
+}
+body.view-mode-on #view-page-2.page2-graphical .stage-flow-one-row{
+  grid-auto-columns:clamp(225px,17vw,250px)!important;
+  width:max-content!important;
+  min-width:max-content!important;
+  gap:18px!important;
+}
+body.view-mode-on #view-page-2.page2-graphical .stage-flow-node{
+  width:clamp(225px,17vw,250px)!important;
+  min-width:clamp(225px,17vw,250px)!important;
+  height:236px!important;
+  min-height:236px!important;
+  padding:18px 13px 14px!important;
+}
+body.view-mode-on #view-page-2.page2-graphical .stage-name{
+  min-height:40px!important;
+  margin-bottom:10px!important;
+  font-size:13px!important;
+}
+body.view-mode-on #view-page-2.page2-graphical .stage-data-row .k{
+  font-size:9.6px!important;
+}
+body.view-mode-on #view-page-2.page2-graphical .stage-data-row .v{
+  font-size:13px!important;
+}
+body.view-mode-on #view-page-2.page2-graphical .stage-flow-detail{
+  margin-top:8px!important;
+  padding-top:8px!important;
+  gap:5px!important;
+}
+body.view-mode-on #view-page-2.page2-graphical .stage-flow-detail .flow-label{
+  font-size:8.5px!important;
+}
+body.view-mode-on #view-page-2.page2-graphical .stage-flow-detail .flow-value{
+  font-size:9.8px!important;
+  line-height:1.16!important;
+}
+@media(max-width:900px){
+  #view-page-2.page2-graphical .stage-flow-one-row{
+    grid-auto-columns:220px!important;
+    gap:16px!important;
+  }
+  #view-page-2.page2-graphical .stage-flow-node{
+    width:220px!important;
+    min-width:220px!important;
+    height:242px!important;
+    min-height:242px!important;
+  }
+}
+
+/* v68: 3A View Mode containment/design fix only.
+   Keeps upstream/downstream inside each card, hides scrollbar, and prevents bottom trimming. */
+#view-page-2.page2-graphical .stage-flow-card{
+  overflow:hidden!important;
+  background:#fff!important;
+}
+#view-page-2.page2-graphical .stage-flow-wrap{
+  overflow-x:auto!important;
+  overflow-y:hidden!important;
+  scrollbar-width:none!important;
+  -ms-overflow-style:none!important;
+  padding:22px 16px 20px!important;
+  min-height:252px!important;
+  background:linear-gradient(180deg,#ffffff 0%,#fbfdff 100%)!important;
+}
+#view-page-2.page2-graphical .stage-flow-wrap::-webkit-scrollbar{
+  display:none!important;
+  width:0!important;
+  height:0!important;
+}
+#view-page-2.page2-graphical .stage-flow-one-row{
+  display:grid!important;
+  grid-auto-flow:column!important;
+  grid-template-columns:none!important;
+  grid-auto-columns:clamp(248px,16.5vw,282px)!important;
+  gap:20px!important;
+  width:max-content!important;
+  min-width:max-content!important;
+  align-items:stretch!important;
+}
+#view-page-2.page2-graphical .stage-flow-node{
+  position:relative!important;
+  width:clamp(248px,16.5vw,282px)!important;
+  min-width:clamp(248px,16.5vw,282px)!important;
+  height:226px!important;
+  min-height:226px!important;
+  padding:18px 14px 14px!important;
+  display:grid!important;
+  grid-template-rows:42px auto auto 1fr!important;
+  align-items:start!important;
+  overflow:hidden!important;
+  text-align:left!important;
+  border-radius:14px!important;
+  box-shadow:0 4px 12px rgba(15,23,42,.08)!important;
+  background:#fff!important;
+}
+#view-page-2.page2-graphical .stage-flow-node.normal{
+  border:1.7px solid #22c55e!important;
+  background:linear-gradient(180deg,#ffffff 0%,#f7fffb 100%)!important;
+}
+#view-page-2.page2-graphical .stage-flow-node.warn{
+  border:1.7px solid #f59e0b!important;
+  background:linear-gradient(180deg,#ffffff 0%,#fffaf0 100%)!important;
+}
+#view-page-2.page2-graphical .stage-flow-node.over{
+  border:1.7px solid #ef4444!important;
+  background:linear-gradient(180deg,#ffffff 0%,#fff7f7 100%)!important;
+}
+#view-page-2.page2-graphical .stage-flow-node:not(:last-child)::after{
+  content:'➜'!important;
+  position:absolute!important;
+  right:-20px!important;
+  top:50%!important;
+  transform:translateY(-50%)!important;
+  font-size:23px!important;
+  font-weight:900!important;
+  color:#3b82f6!important;
+  z-index:5!important;
+}
+#view-page-2.page2-graphical .stage-seq{
+  display:flex!important;
+  top:-11px!important;
+  left:50%!important;
+  transform:translateX(-50%)!important;
+  width:24px!important;
+  height:24px!important;
+  border-radius:999px!important;
+  background:#020617!important;
+  color:#fff!important;
+  border:2px solid #fff!important;
+  box-shadow:0 2px 6px rgba(15,23,42,.24)!important;
+  font-size:10px!important;
+  font-weight:900!important;
+  align-items:center!important;
+  justify-content:center!important;
+}
+#view-page-2.page2-graphical .stage-name{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  text-align:center!important;
+  min-height:38px!important;
+  margin:0 0 8px!important;
+  font-size:13.4px!important;
+  line-height:1.14!important;
+  color:#0f172a!important;
+  font-weight:900!important;
+}
+#view-page-2.page2-graphical .stage-card-divider{
+  height:1px!important;
+  background:#dbe4ef!important;
+  margin:0 0 8px!important;
+  width:100%!important;
+}
+#view-page-2.page2-graphical .stage-data-row{
+  display:flex!important;
+  justify-content:space-between!important;
+  align-items:center!important;
+  gap:10px!important;
+  margin-bottom:6px!important;
+}
+#view-page-2.page2-graphical .stage-data-row .k{
+  font-size:10.2px!important;
+  color:#1e3a8a!important;
+  font-weight:900!important;
+  white-space:nowrap!important;
+}
+#view-page-2.page2-graphical .stage-data-row .v{
+  font-size:13.5px!important;
+  color:#0f172a!important;
+  font-weight:900!important;
+  font-family:monospace!important;
+  white-space:nowrap!important;
+}
+#view-page-2.page2-graphical .stage-data-row.coverage .v{color:#0f766e!important}
+#view-page-2.page2-graphical .stage-flow-detail{
+  margin-top:8px!important;
+  padding-top:8px!important;
+  border-top:1px solid #dbe4ef!important;
+  display:grid!important;
+  grid-template-columns:1fr!important;
+  gap:6px!important;
+  overflow:hidden!important;
+}
+#view-page-2.page2-graphical .stage-flow-detail .flow-label{
+  display:block!important;
+  font-size:8.7px!important;
+  font-weight:900!important;
+  color:#31527a!important;
+  margin-bottom:1px!important;
+  line-height:1.05!important;
+}
+#view-page-2.page2-graphical .stage-flow-detail .flow-value{
+  display:block!important;
+  font-size:10.4px!important;
+  line-height:1.12!important;
+  color:#0f172a!important;
+  font-weight:900!important;
+  white-space:normal!important;
+  overflow:visible!important;
+  text-overflow:clip!important;
+  overflow-wrap:anywhere!important;
+  word-break:break-word!important;
+}
+body.view-mode-on #view-page-2.page2-graphical .stage-flow-card{
+  height:318px!important;
+  min-height:318px!important;
+  max-height:318px!important;
+  overflow:hidden!important;
+}
+body.view-mode-on #view-page-2.page2-graphical .stage-flow-wrap{
+  min-height:258px!important;
+  height:258px!important;
+  padding:20px 14px 16px!important;
+  overflow-x:auto!important;
+  overflow-y:hidden!important;
+  scrollbar-width:none!important;
+}
+body.view-mode-on #view-page-2.page2-graphical .stage-flow-one-row{
+  grid-auto-columns:clamp(230px,17vw,258px)!important;
+  gap:18px!important;
+}
+body.view-mode-on #view-page-2.page2-graphical .stage-flow-node{
+  width:clamp(230px,17vw,258px)!important;
+  min-width:clamp(230px,17vw,258px)!important;
+  height:218px!important;
+  min-height:218px!important;
+  padding:17px 13px 12px!important;
+  overflow:hidden!important;
+}
+body.view-mode-on #view-page-2.page2-graphical .stage-name{
+  min-height:36px!important;
+  font-size:12.6px!important;
+  margin-bottom:7px!important;
+}
+body.view-mode-on #view-page-2.page2-graphical .stage-card-divider{margin-bottom:7px!important}
+body.view-mode-on #view-page-2.page2-graphical .stage-data-row{margin-bottom:5px!important}
+body.view-mode-on #view-page-2.page2-graphical .stage-data-row .k{font-size:9.4px!important}
+body.view-mode-on #view-page-2.page2-graphical .stage-data-row .v{font-size:12.8px!important}
+body.view-mode-on #view-page-2.page2-graphical .stage-flow-detail{
+  margin-top:7px!important;
+  padding-top:7px!important;
+  gap:5px!important;
+}
+body.view-mode-on #view-page-2.page2-graphical .stage-flow-detail .flow-label{font-size:8.1px!important}
+body.view-mode-on #view-page-2.page2-graphical .stage-flow-detail .flow-value{
+  font-size:9.4px!important;
+  line-height:1.1!important;
+}
+@media(max-width:900px){
+  #view-page-2.page2-graphical .stage-flow-one-row{grid-auto-columns:225px!important;gap:16px!important}
+  #view-page-2.page2-graphical .stage-flow-node{width:225px!important;min-width:225px!important;height:222px!important;min-height:222px!important}
+}
+
+/* v69: final 3A containment fix. This block intentionally overrides older 3A height rules.
+   Goal: readable workflow cards, no bottom trimming, hidden scrollbar, same data/logic unchanged. */
+#view-page-2.page2-graphical .stage-flow-card{
+  overflow:hidden!important;
+  background:#fff!important;
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+}
+#view-page-2.page2-graphical .stage-flow-card .card-h{
+  min-height:42px!important;
+  height:42px!important;
+  padding:0 18px!important;
+}
+#view-page-2.page2-graphical .stage-flow-wrap{
+  display:block!important;
+  width:100%!important;
+  max-width:100%!important;
+  overflow-x:auto!important;
+  overflow-y:hidden!important;
+  scrollbar-width:none!important;
+  -ms-overflow-style:none!important;
+  scroll-behavior:auto!important;
+  padding:22px 18px 20px!important;
+  height:292px!important;
+  min-height:292px!important;
+  max-height:292px!important;
+  background:linear-gradient(180deg,#ffffff 0%,#fbfdff 100%)!important;
+}
+#view-page-2.page2-graphical .stage-flow-wrap::-webkit-scrollbar{
+  width:0!important;
+  height:0!important;
+  display:none!important;
+}
+#view-page-2.page2-graphical .stage-flow-one-row{
+  display:grid!important;
+  grid-auto-flow:column!important;
+  grid-template-columns:none!important;
+  grid-auto-columns:clamp(255px,17vw,292px)!important;
+  width:max-content!important;
+  min-width:max-content!important;
+  max-width:none!important;
+  gap:22px!important;
+  align-items:stretch!important;
+}
+#view-page-2.page2-graphical .stage-flow-node{
+  position:relative!important;
+  box-sizing:border-box!important;
+  width:clamp(255px,17vw,292px)!important;
+  min-width:clamp(255px,17vw,292px)!important;
+  height:246px!important;
+  min-height:246px!important;
+  max-height:246px!important;
+  padding:17px 15px 13px!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  justify-content:flex-start!important;
+  text-align:left!important;
+  overflow:visible!important;
+  border-radius:14px!important;
+  box-shadow:0 4px 12px rgba(15,23,42,.08)!important;
+  background:#fff!important;
+}
+#view-page-2.page2-graphical .stage-flow-node.normal{border:1.8px solid #22c55e!important;background:linear-gradient(180deg,#ffffff 0%,#f8fffb 100%)!important}
+#view-page-2.page2-graphical .stage-flow-node.warn{border:1.8px solid #f59e0b!important;background:linear-gradient(180deg,#ffffff 0%,#fffaf0 100%)!important}
+#view-page-2.page2-graphical .stage-flow-node.over{border:1.8px solid #ef4444!important;background:linear-gradient(180deg,#ffffff 0%,#fff7f7 100%)!important}
+#view-page-2.page2-graphical .stage-flow-node:not(:last-child)::after{
+  content:'➜'!important;
+  position:absolute!important;
+  right:-21px!important;
+  top:50%!important;
+  transform:translateY(-50%)!important;
+  font-size:24px!important;
+  font-weight:900!important;
+  color:#3b82f6!important;
+  z-index:8!important;
+  pointer-events:none!important;
+}
+#view-page-2.page2-graphical .stage-seq{
+  display:flex!important;
+  position:absolute!important;
+  top:-11px!important;
+  left:50%!important;
+  transform:translateX(-50%)!important;
+  width:25px!important;
+  height:25px!important;
+  border-radius:999px!important;
+  background:#020617!important;
+  color:#fff!important;
+  border:2px solid #fff!important;
+  box-shadow:0 2px 6px rgba(15,23,42,.25)!important;
+  font-size:10px!important;
+  font-weight:900!important;
+  align-items:center!important;
+  justify-content:center!important;
+  z-index:5!important;
+}
+#view-page-2.page2-graphical .stage-name{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  text-align:center!important;
+  min-height:42px!important;
+  max-height:42px!important;
+  margin:0 0 9px!important;
+  padding:0 4px!important;
+  font-size:13.4px!important;
+  line-height:1.14!important;
+  color:#0f172a!important;
+  font-weight:900!important;
+}
+#view-page-2.page2-graphical .stage-card-divider{
+  flex:0 0 1px!important;
+  height:1px!important;
+  background:#dbe4ef!important;
+  margin:0 0 9px!important;
+  width:100%!important;
+}
+#view-page-2.page2-graphical .stage-data-row{
+  display:flex!important;
+  justify-content:space-between!important;
+  align-items:center!important;
+  gap:10px!important;
+  min-height:20px!important;
+  margin:0 0 5px!important;
+}
+#view-page-2.page2-graphical .stage-data-row .k{
+  font-size:10px!important;
+  color:#1e3a8a!important;
+  font-weight:900!important;
+  white-space:nowrap!important;
+}
+#view-page-2.page2-graphical .stage-data-row .v{
+  font-size:13.5px!important;
+  color:#0f172a!important;
+  font-weight:900!important;
+  font-family:monospace!important;
+  white-space:nowrap!important;
+  text-align:right!important;
+}
+#view-page-2.page2-graphical .stage-data-row.coverage .v{color:#0f766e!important}
+#view-page-2.page2-graphical .stage-flow-detail{
+  flex:1 1 auto!important;
+  min-height:70px!important;
+  max-height:none!important;
+  margin-top:8px!important;
+  padding-top:8px!important;
+  border-top:1px solid #dbe4ef!important;
+  display:grid!important;
+  grid-template-columns:1fr!important;
+  gap:6px!important;
+  overflow:visible!important;
+}
+#view-page-2.page2-graphical .stage-flow-detail .flow-label{
+  display:block!important;
+  font-size:8.5px!important;
+  font-weight:900!important;
+  color:#31527a!important;
+  margin:0 0 1px!important;
+  line-height:1.05!important;
+}
+#view-page-2.page2-graphical .stage-flow-detail .flow-value{
+  display:block!important;
+  font-size:10.2px!important;
+  line-height:1.15!important;
+  color:#0f172a!important;
+  font-weight:900!important;
+  white-space:normal!important;
+  overflow:visible!important;
+  text-overflow:clip!important;
+  overflow-wrap:anywhere!important;
+  word-break:normal!important;
+}
+body.view-mode-on #view-page-2.page2-graphical .stage-flow-card{
+  height:346px!important;
+  min-height:346px!important;
+  max-height:346px!important;
+  overflow:hidden!important;
+}
+body.view-mode-on #view-page-2.page2-graphical .stage-flow-card .card-h{
+  height:38px!important;
+  min-height:38px!important;
+}
+body.view-mode-on #view-page-2.page2-graphical .stage-flow-wrap{
+  height:292px!important;
+  min-height:292px!important;
+  max-height:292px!important;
+  padding:20px 16px 18px!important;
+  overflow-x:auto!important;
+  overflow-y:hidden!important;
+  scrollbar-width:none!important;
+  -ms-overflow-style:none!important;
+}
+body.view-mode-on #view-page-2.page2-graphical .stage-flow-one-row{
+  grid-auto-columns:clamp(245px,17vw,278px)!important;
+  gap:20px!important;
+}
+body.view-mode-on #view-page-2.page2-graphical .stage-flow-node{
+  width:clamp(245px,17vw,278px)!important;
+  min-width:clamp(245px,17vw,278px)!important;
+  height:244px!important;
+  min-height:244px!important;
+  max-height:244px!important;
+  padding:17px 14px 13px!important;
+  overflow:visible!important;
+}
+body.view-mode-on #view-page-2.page2-graphical .stage-name{
+  min-height:40px!important;
+  max-height:40px!important;
+  font-size:12.8px!important;
+  margin-bottom:8px!important;
+}
+body.view-mode-on #view-page-2.page2-graphical .stage-data-row{min-height:19px!important;margin-bottom:5px!important}
+body.view-mode-on #view-page-2.page2-graphical .stage-data-row .k{font-size:9.5px!important}
+body.view-mode-on #view-page-2.page2-graphical .stage-data-row .v{font-size:12.8px!important}
+body.view-mode-on #view-page-2.page2-graphical .stage-flow-detail{
+  min-height:68px!important;
+  margin-top:7px!important;
+  padding-top:7px!important;
+  gap:5px!important;
+}
+body.view-mode-on #view-page-2.page2-graphical .stage-flow-detail .flow-label{font-size:8px!important}
+body.view-mode-on #view-page-2.page2-graphical .stage-flow-detail .flow-value{font-size:9.6px!important;line-height:1.13!important}
+@media(max-width:900px){
+  #view-page-2.page2-graphical .stage-flow-one-row{grid-auto-columns:245px!important;gap:18px!important}
+  #view-page-2.page2-graphical .stage-flow-node{width:245px!important;min-width:245px!important;height:246px!important;min-height:246px!important}
+}
+
+/* v72: true isolated 3A carousel fix.
+   Uses new classes only, so old stage-flow-node CSS cannot affect cards. */
+#view-page-2.page2-graphical .stage-flow-card{
+  overflow:hidden!important;
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+}
+#view-page-2.page2-graphical #stage-flow-wrap{
+  display:block!important;
+  width:100%!important;
+  max-width:100%!important;
+  height:286px!important;
+  min-height:286px!important;
+  max-height:286px!important;
+  padding:32px 18px 18px!important;
+  overflow-x:auto!important;
+  overflow-y:hidden!important;
+  background:linear-gradient(180deg,#ffffff,#f8fafc)!important;
+  scrollbar-width:none!important;
+  -ms-overflow-style:none!important;
+}
+#view-page-2.page2-graphical #stage-flow-wrap::-webkit-scrollbar{
+  width:0!important;height:0!important;display:none!important;
+}
+#view-page-2.page2-graphical .stage-v72-track{
+  display:flex!important;
+  flex-wrap:nowrap!important;
+  align-items:stretch!important;
+  gap:22px!important;
+  width:max-content!important;
+  min-width:max-content!important;
+  height:230px!important;
+}
+#view-page-2.page2-graphical .stage-v72-card{
+  position:relative!important;
+  flex:0 0 270px!important;
+  width:270px!important;
+  height:230px!important;
+  min-height:230px!important;
+  max-height:230px!important;
+  box-sizing:border-box!important;
+  padding:26px 16px 14px!important;
+  border-radius:13px!important;
+  border:2px solid #dbe4ef!important;
+  background:#fff!important;
+  box-shadow:0 4px 14px rgba(15,23,42,.08)!important;
+  cursor:pointer!important;
+  overflow:hidden!important;
+  display:grid!important;
+  grid-template-rows:42px 1px 27px 27px 1px 38px 38px!important;
+  row-gap:6px!important;
+  color:#0f172a!important;
+}
+#view-page-2.page2-graphical .stage-v72-card.normal{border-color:#22c55e!important;background:linear-gradient(180deg,#ffffff,#f7fffb)!important}
+#view-page-2.page2-graphical .stage-v72-card.warn{border-color:#f59e0b!important;background:linear-gradient(180deg,#ffffff,#fffaf0)!important}
+#view-page-2.page2-graphical .stage-v72-card.over{border-color:#ef4444!important;background:linear-gradient(180deg,#ffffff,#fff8f8)!important}
+#view-page-2.page2-graphical .stage-v72-card:hover{transform:translateY(-2px)!important;box-shadow:0 10px 22px rgba(15,23,42,.13)!important}
+#view-page-2.page2-graphical .stage-v72-card:not(:last-child)::after{
+  content:'➜'!important;
+  position:absolute!important;
+  right:-20px!important;
+  top:50%!important;
+  transform:translateY(-50%)!important;
+  font-size:24px!important;
+  line-height:1!important;
+  font-weight:900!important;
+  color:#3b82f6!important;
+  z-index:4!important;
+}
+#view-page-2.page2-graphical .stage-v72-seq{
+  position:absolute!important;
+  top:-14px!important;
+  left:50%!important;
+  transform:translateX(-50%)!important;
+  width:28px!important;
+  height:28px!important;
+  border-radius:999px!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  background:#020617!important;
+  color:#fff!important;
+  border:2px solid #fff!important;
+  box-shadow:0 3px 7px rgba(15,23,42,.24)!important;
+  font-size:11px!important;
+  font-weight:900!important;
+  z-index:3!important;
+}
+#view-page-2.page2-graphical .stage-v72-name{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  text-align:center!important;
+  font-size:14px!important;
+  line-height:1.16!important;
+  font-weight:900!important;
+  color:#0f172a!important;
+  overflow:hidden!important;
+}
+#view-page-2.page2-graphical .stage-v72-rule{height:1px!important;background:#dbe4ef!important;width:100%!important}
+#view-page-2.page2-graphical .stage-v72-rule.compact{margin-top:1px!important}
+#view-page-2.page2-graphical .stage-v72-row{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  gap:12px!important;
+  min-width:0!important;
+  font-weight:900!important;
+}
+#view-page-2.page2-graphical .stage-v72-row span{
+  font-size:11px!important;
+  color:#1e3a8a!important;
+  white-space:nowrap!important;
+  font-weight:900!important;
+}
+#view-page-2.page2-graphical .stage-v72-row b{
+  font-size:14px!important;
+  font-family:monospace!important;
+  color:#0f172a!important;
+  white-space:nowrap!important;
+}
+#view-page-2.page2-graphical .stage-v72-row b.coverage{color:#0f766e!important}
+#view-page-2.page2-graphical .stage-v72-flow{
+  min-width:0!important;
+  overflow:hidden!important;
+}
+#view-page-2.page2-graphical .stage-v72-flow span{
+  display:block!important;
+  font-size:9px!important;
+  line-height:1.05!important;
+  color:#1e3a8a!important;
+  font-weight:900!important;
+  margin-bottom:3px!important;
+}
+#view-page-2.page2-graphical .stage-v72-flow b{
+  display:block!important;
+  font-size:11px!important;
+  line-height:1.14!important;
+  color:#0f172a!important;
+  font-weight:900!important;
+  white-space:normal!important;
+  overflow:hidden!important;
+  overflow-wrap:anywhere!important;
+  word-break:break-word!important;
+  max-height:25px!important;
+}
+body.view-mode-on #view-page-2.page2-graphical .stage-flow-card{
+  height:auto!important;
+  max-height:none!important;
+  min-height:308px!important;
+}
+body.view-mode-on #view-page-2.page2-graphical #stage-flow-wrap{
+  height:266px!important;
+  min-height:266px!important;
+  max-height:266px!important;
+  padding:28px 16px 16px!important;
+  overflow-x:auto!important;
+  overflow-y:hidden!important;
+  scrollbar-width:none!important;
+  -ms-overflow-style:none!important;
+}
+body.view-mode-on #view-page-2.page2-graphical .stage-v72-track{
+  height:216px!important;
+  gap:20px!important;
+}
+body.view-mode-on #view-page-2.page2-graphical .stage-v72-card{
+  flex-basis:250px!important;
+  width:250px!important;
+  height:216px!important;
+  min-height:216px!important;
+  max-height:216px!important;
+  padding:24px 14px 12px!important;
+  grid-template-rows:38px 1px 25px 25px 1px 34px 34px!important;
+  row-gap:5px!important;
+}
+body.view-mode-on #view-page-2.page2-graphical .stage-v72-name{font-size:13px!important}
+body.view-mode-on #view-page-2.page2-graphical .stage-v72-row span{font-size:10px!important}
+body.view-mode-on #view-page-2.page2-graphical .stage-v72-row b{font-size:13px!important}
+body.view-mode-on #view-page-2.page2-graphical .stage-v72-flow span{font-size:8.4px!important}
+body.view-mode-on #view-page-2.page2-graphical .stage-v72-flow b{font-size:10px!important;max-height:23px!important}
+@media(max-width:900px){
+  #view-page-2.page2-graphical .stage-v72-card{flex-basis:230px!important;width:230px!important}
+}
+
+
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap');
+
+    :root {
+      --bg: #f8fafc;
+      --grid: #e2e8f0;
+      --node-bg: rgba(255, 255, 255, 0.9);
+      --node-border: rgba(99, 102, 241, 0.5);
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --path-color: #cbd5e1;
+      
+      --color-main: #6366f1; /* Indigo */
+      --color-blue: #3b82f6; /* Blue */
+      --color-pink: #ec4899; /* Pink */
+      --color-orange: #f59e0b; /* Orange */
+      --color-teal: #14b8a6; /* Teal */
+      --color-green: #22c55e; /* Green */
+      --color-purple: #a855f7; /* Purple */
+    }
+
+
+
+    .header {
+      position: absolute;
+      top: 20px;
+      left: 0;
+      width: 100%;
+      text-align: center;
+      z-index: 100;
+      pointer-events: none;
+    }
+
+    .header h1 {
+      margin: 0;
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      background: linear-gradient(90deg, #818cf8, #c084fc);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 20px rgba(99, 102, 241, 0.3);
+    }
+
+    /* 3D Scene Container */
+    .scene {
+      flex: 1;
+      position: relative;
+      perspective: 2000px;
+      cursor: grab;
+      overflow: hidden;
+    }
+
+    .scene:active {
+      cursor: grabbing;
+    }
+
+    .board {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 1600px;
+      height: 1800px;
+      transform-style: preserve-3d;
+      transform-origin: center center;
+      /* Initial isometric transform */
+      transform: translate(-50%, -50%) rotateX(60deg) rotateZ(-45deg) scale(0.65);
+      transition: transform 0.1s ease-out;
+      background-image: 
+        linear-gradient(var(--grid) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+      background-size: 50px 50px;
+      background-position: center center;
+      border: 1px solid rgba(0,0,0,0.05);
+      box-shadow: 0 0 100px rgba(99, 102, 241, 0.1) inset;
+    }
+
+    /* Nodes */
+    .node {
+      position: absolute;
+      width: 200px;
+      height: 110px;
+      transform-style: preserve-3d;
+      transform: translate(-50%, -50%);
+      transition: transform 0.3s ease;
+      cursor: pointer;
+    }
+
+    .node:hover {
+      transform: translate(-50%, -50%) translateZ(10px);
+    }
+
+    .cube-face {
+      position: absolute;
+      box-sizing: border-box;
+      border: 1px solid rgba(0, 0, 0, 0.05);
+    }
+
+    /* 3D Box Dimensions */
+    .cube-top {
+      width: 200px;
+      height: 110px;
+      background: #ffffff;
+      transform: rotateX(0deg) translateZ(40px);
+      padding: 15px;
+      border-radius: 8px;
+      border: 2px solid var(--node-border);
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      align-items: center;
+    }
+
+    .cube-bottom {
+      position: absolute;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.1);
+      box-shadow: 0 0 25px 15px rgba(0,0,0,0.1);
+      transform: translateZ(0px);
+      filter: blur(4px);
+      border: none;
+    }
+
+    .cube-front {
+      width: 200px;
+      height: 40px;
+      background: #f1f5f9;
+      transform-origin: top;
+      transform: rotateX(-90deg) translateZ(55px);
+    }
+
+    .cube-back {
+      width: 200px;
+      height: 40px;
+      background: #e2e8f0;
+      transform-origin: top;
+      transform: rotateX(90deg) translateZ(55px);
+    }
+
+    .cube-right {
+      width: 40px;
+      height: 110px;
+      background: #f8fafc;
+      transform-origin: left;
+      left: 200px;
+      transform: rotateY(90deg);
+    }
+
+    .cube-left {
+      width: 40px;
+      height: 110px;
+      background: #e2e8f0;
+      transform-origin: left;
+      left: 0;
+      transform: rotateY(90deg);
+    }
+
+    /* Node Components */
+    .node-badge {
+      position: absolute;
+      top: -14px;
+      left: -14px;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      color: white;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      transform: translateZ(1px);
+    }
+
+    .node-title {
+      font-size: 12px;
+      font-weight: 800;
+      text-align: center;
+      color: var(--text);
+      line-height: 1.2;
+      text-transform: uppercase;
+      margin-top: 5px;
+    }
+
+    .node-icon {
+      margin-top: auto;
+      display: flex;
+      justify-content: center;
+      width: 100%;
+    }
+
+    /* Special node sizing for Checker/Stone Bank */
+    .node.stone-bank {
+      width: 120px;
+    }
+
+    /* SVG Layer for Paths */
+    .paths {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      transform: translateZ(1px); /* Just slightly above board */
+    }
+
+    path.line {
+      fill: none;
+      stroke: var(--path-color);
+      stroke-width: 4;
+      stroke-linejoin: round;
+      stroke-linecap: round;
+      opacity: 0.9;
+      filter: drop-shadow(0px 2px 2px rgba(0,0,0,0.1));
+    }
+
+    .particle {
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      margin: -8px 0 0 -8px;
+      background: #fff;
+      border-radius: 4px; /* More geometric */
+      pointer-events: none;
+      transform-style: preserve-3d;
+      box-shadow: 0 0 20px 5px #fff;
+      z-index: 10;
+      /* Pyramid shape */
+      clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+      transform: translateZ(20px); /* Lift off the path */
+    }
+
+    .particle::after {
+      content: '';
+      position: absolute;
+      top: 2px; left: 2px; right: 2px; bottom: 2px;
+      background: inherit;
+      box-shadow: inherit;
+      transform: translateZ(10px) scale(0.6);
+      clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+    }
+
+    /* Controls */
+    .controls {
+      position: absolute;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 15px;
+      background: rgba(15, 23, 42, 0.8);
+      padding: 10px 20px;
+      border-radius: 30px;
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.1);
+      z-index: 100;
+    }
+
+    .btn {
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.3);
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn:hover {
+      background: rgba(255,255,255,0.2);
+      border-color: rgba(255,255,255,0.5);
+    }
+
+    .btn.active {
+      background: var(--color-main);
+      border-color: var(--color-main);
+    }
+
+  
+
+/* v73 PAGE 2 VIRTUAL FACTORY FIT FIX
+   Scope: Page 2 / 2D Virtual Factory layout only.
+   Keeps the approved vertical flow: Diamond Lab -> Facet DNA -> Facet Dispatch -> KGHO Dispatch.
+   No KPI, attendance, capacity, skill, popup, or calculation logic changed. */
+#view-page-1A .card{
+  min-height:calc(100vh - 80px)!important;
+}
+#view-page-1A .card > div:nth-child(2){
+  height:calc(100vh - 160px)!important;
+  min-height:700px!important;
+  display:block!important;
+  overflow:hidden!important;
+}
+#board-2d{
+  width:100%!important;
+  min-width:0!important;
+  height:calc(100vh - 160px)!important;
+  min-height:700px!important;
+  margin:0!important;
+  transform:none!important;
+  transform-origin:top left!important;
+}
+body.view-mode-on[data-view-page="1A"] #kpi-strip{display:none!important;}
+body.view-mode-on[data-view-page="1A"] #view-page-1A.view-page-active{
+  height:calc(100vh - 52px - 18px)!important;
+  min-height:calc(100vh - 52px - 18px)!important;
+  max-height:calc(100vh - 52px - 18px)!important;
+  padding:0!important;
+  overflow:hidden!important;
+}
+body.view-mode-on[data-view-page="1A"] #view-page-1A .card{
+  height:100%!important;
+  min-height:0!important;
+  max-height:100%!important;
+  overflow:hidden!important;
+}
+body.view-mode-on[data-view-page="1A"] #view-page-1A .card-h{display:none!important;}
+body.view-mode-on[data-view-page="1A"] #view-page-1A .card > div:nth-child(2){
+  height:100%!important;
+  min-height:0!important;
+  display:block!important;
+  overflow:hidden!important;
+  padding:0!important;
+}
+
+body.view-mode-on[data-view-page="1A"] #board-2d .vf-large-header{display:block!important; font-size: clamp(12px, 2.5vw, 18px)!important; top: 0px!important; background: rgba(255,255,255,0.85)!important; padding: 2px 15px!important; border-radius: 6px!important;}
+body.view-mode-on[data-view-page="1A"] .node-2d{
+  width:180px!important;
+  height:66px!important;
+}
+body.view-mode-on[data-view-page="1A"] .node-left{width:66px!important;}
+body.view-mode-on[data-view-page="1A"] .icon-wrap{width:58px!important;height:58px!important;}
+body.view-mode-on[data-view-page="1A"] .icon-wrap img{width:38px!important;height:38px!important;}
+body.view-mode-on[data-view-page="1A"] .node-title{font-size:10px!important;line-height:1.2!important;}
+
+/* v74 PAGE 2 VIRTUAL FACTORY PROPER FIT FIX
+   Scope: Page 2 / 2D Virtual Factory sizing only.
+   Fixes prior scale/center behavior that created blank margins and cut visual balance.
+   Keeps vertical final dispatch flow and all data/calculation logic unchanged. */
+body.view-mode-on[data-view-page="1A"] #view-page-1A.view-page-active .card > div:nth-child(2){
+  display:block!important;
+  overflow:hidden!important;
+  padding:0!important;
+}
+body.view-mode-on[data-view-page="1A"] #view-page-1A.view-page-active #board-2d{
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+  height:100%!important;
+  min-height:0!important;
+  max-height:100%!important;
+  margin:0!important;
+  transform:none!important;
+  transform-origin:top left!important;
+}
+body.view-mode-on[data-view-page="1A"] #view-page-1A.view-page-active .node-2d{
+  width:165px!important;
+  height:50px!important;
+}
+body.view-mode-on[data-view-page="1A"] #view-page-1A.view-page-active .node-left{width:50px!important;}
+body.view-mode-on[data-view-page="1A"] #view-page-1A.view-page-active .icon-wrap{width:40px!important;height:40px!important;}
+body.view-mode-on[data-view-page="1A"] #view-page-1A.view-page-active .icon-wrap img{width:26px!important;height:26px!important;}
+body.view-mode-on[data-view-page="1A"] #view-page-1A.view-page-active .node-title{font-size:10px!important;line-height:1.2!important;}
+
+body:not(.view-mode-on) #view-page-1A .card{
+  min-height:calc(100vh - 80px)!important;
+}
+body:not(.view-mode-on) #view-page-1A .card > div:nth-child(2){
+  height:calc(100vh - 160px)!important;
+  min-height:700px!important;
+  overflow:hidden!important;
+}
+body:not(.view-mode-on) #board-2d{
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+  height:calc(100vh - 160px)!important;
+  min-height:700px!important;
+  margin:0!important;
+  transform:none!important;
+}
+
+/* v75 Page 2 final dispatch stack cleanup.
+   Visual-only: separates Diamond Lab -> Facet DNA -> Facet Dispatch -> KGHO Dispatch cards.
+   No KPI, attendance, capacity, skill, popup, or calculation logic changed. */
+#view-page-1A .final-stack-node{
+  height:60px!important;
+  min-height:60px!important;
+  width:195px!important;
+  overflow:hidden!important;
+  border-radius:10px!important;
+}
+#view-page-1A .final-stack-node .node-left{width:60px!important;}
+#view-page-1A .final-stack-node .icon-wrap{width:50px!important;height:50px!important;}
+#view-page-1A .final-stack-node .icon-wrap img{width:34px!important;height:34px!important;}
+#view-page-1A .final-stack-node .node-right{padding:6px 8px!important;}
+#view-page-1A .final-stack-node .node-title{font-size:10.5px!important;line-height:1.15!important;}
+body.view-mode-on[data-view-page="1A"] #view-page-1A.view-page-active .final-stack-node{
+  height:45px!important;
+  min-height:45px!important;
+  width:165px!important;
+}
+body.view-mode-on[data-view-page="1A"] #view-page-1A.view-page-active .final-stack-node .node-left{width:50px!important;}
+body.view-mode-on[data-view-page="1A"] #view-page-1A.view-page-active .final-stack-node .icon-wrap{width:36px!important;height:36px!important;}
+body.view-mode-on[data-view-page="1A"] #view-page-1A.view-page-active .final-stack-node .icon-wrap img{width:22px!important;height:22px!important;}
+body.view-mode-on[data-view-page="1A"] #view-page-1A.view-page-active .final-stack-node .node-title{font-size:9.5px!important;line-height:1.15!important;}
+
+/* v76 final dispatch vertical stack polish. Visual-only change.
+   Keeps Diamond Lab -> Facet DNA -> Facet Dispatch -> KGHO Dispatch vertical,
+   with consistent middle-size boxes and clean gaps in normal and view mode. */
+#view-page-1A .final-stack-node{
+  width:195px!important;
+  height:60px!important;
+  min-height:60px!important;
+  max-height:60px!important;
+  overflow:hidden!important;
+  border-radius:10px!important;
+}
+#view-page-1A .final-stack-node .node-left{width:60px!important;}
+#view-page-1A .final-stack-node .icon-wrap{width:50px!important;height:50px!important;}
+#view-page-1A .final-stack-node .icon-wrap img{width:34px!important;height:34px!important;}
+#view-page-1A .final-stack-node .node-right{padding:6px 8px!important;}
+#view-page-1A .final-stack-node .node-title{font-size:10.5px!important;line-height:1.15!important;}
+body.view-mode-on[data-view-page="1A"] #view-page-1A.view-page-active .final-stack-node{
+  width:165px!important;
+  height:45px!important;
+  min-height:45px!important;
+  max-height:45px!important;
+}
+body.view-mode-on[data-view-page="1A"] #view-page-1A.view-page-active .final-stack-node .node-left{width:50px!important;}
+body.view-mode-on[data-view-page="1A"] #view-page-1A.view-page-active .final-stack-node .icon-wrap{width:36px!important;height:36px!important;}
+body.view-mode-on[data-view-page="1A"] #view-page-1A.view-page-active .final-stack-node .icon-wrap img{width:22px!important;height:22px!important;}
+body.view-mode-on[data-view-page="1A"] #view-page-1A.view-page-active .final-stack-node .node-title{font-size:9.5px!important;line-height:1.15!important;}
+
+/* v70: Final 3A containment cleanup.
+   This block intentionally overrides all previous 3A carousel/card height rules. */
+#view-page-2.page2-graphical .stage-flow-card{
+  overflow:hidden!important;
+  min-height:0!important;
+  height:auto!important;
+  max-height:none!important;
+}
+#view-page-2.page2-graphical .stage-flow-card .card-h{
+  flex:0 0 auto!important;
+}
+#view-page-2.page2-graphical #stage-flow-wrap.stage-flow-wrap{
+  display:block!important;
+  width:100%!important;
+  height:296px!important;
+  min-height:296px!important;
+  max-height:296px!important;
+  overflow-x:auto!important;
+  overflow-y:hidden!important;
+  padding:24px 16px 20px!important;
+  box-sizing:border-box!important;
+  scrollbar-width:none!important;
+  -ms-overflow-style:none!important;
+  background:linear-gradient(180deg,#fff,#fbfdff)!important;
+}
+#view-page-2.page2-graphical #stage-flow-wrap.stage-flow-wrap::-webkit-scrollbar{
+  width:0!important;
+  height:0!important;
+  display:none!important;
+}
+#view-page-2.page2-graphical #stage-flow-wrap .stage-flow-one-row{
+  display:grid!important;
+  grid-auto-flow:column!important;
+  grid-template-columns:none!important;
+  grid-auto-columns:260px!important;
+  width:max-content!important;
+  min-width:max-content!important;
+  max-width:none!important;
+  height:250px!important;
+  gap:22px!important;
+  align-items:stretch!important;
+}
+#view-page-2.page2-graphical #stage-flow-wrap .stage-flow-node{
+  box-sizing:border-box!important;
+  position:relative!important;
+  width:260px!important;
+  min-width:260px!important;
+  height:250px!important;
+  min-height:250px!important;
+  max-height:250px!important;
+  overflow:hidden!important;
+  padding:20px 14px 13px!important;
+  display:grid!important;
+  grid-template-rows:46px 1px 56px 1px 80px!important;
+  gap:9px!important;
+  align-content:start!important;
+  align-items:start!important;
+  justify-content:stretch!important;
+  text-align:left!important;
+  border-radius:13px!important;
+  border:2px solid #dbe4ef!important;
+  background:#fff!important;
+  box-shadow:0 5px 15px rgba(15,23,42,.07)!important;
+  transform:none!important;
+}
+#view-page-2.page2-graphical #stage-flow-wrap .stage-flow-node.normal{
+  border-color:#16c95d!important;
+  background:linear-gradient(180deg,#fff 0%,#f7fffb 100%)!important;
+}
+#view-page-2.page2-graphical #stage-flow-wrap .stage-flow-node.warn{
+  border-color:#f59e0b!important;
+  background:linear-gradient(180deg,#fff 0%,#fffaf0 100%)!important;
+}
+#view-page-2.page2-graphical #stage-flow-wrap .stage-flow-node.over{
+  border-color:#ef4444!important;
+  background:linear-gradient(180deg,#fff 0%,#fff8f8 100%)!important;
+}
+#view-page-2.page2-graphical #stage-flow-wrap .stage-flow-node:not(:last-child)::after{
+  content:'➜'!important;
+  position:absolute!important;
+  right:-20px!important;
+  top:50%!important;
+  transform:translateY(-50%)!important;
+  font-size:25px!important;
+  line-height:1!important;
+  color:#3b82f6!important;
+  z-index:8!important;
+  pointer-events:none!important;
+}
+#view-page-2.page2-graphical #stage-flow-wrap .stage-seq{
+  display:flex!important;
+  position:absolute!important;
+  top:-12px!important;
+  left:50%!important;
+  transform:translateX(-50%)!important;
+  width:26px!important;
+  height:26px!important;
+  padding:0!important;
+  border-radius:999px!important;
+  background:#020617!important;
+  color:#fff!important;
+  border:2px solid #fff!important;
+  box-shadow:0 2px 7px rgba(15,23,42,.3)!important;
+  font-size:10.5px!important;
+  font-weight:900!important;
+  align-items:center!important;
+  justify-content:center!important;
+  z-index:10!important;
+}
+#view-page-2.page2-graphical #stage-flow-wrap .stage-name{
+  display:flex!important;
+  height:46px!important;
+  min-height:46px!important;
+  max-height:46px!important;
+  margin:0!important;
+  padding:0 8px!important;
+  align-items:center!important;
+  justify-content:center!important;
+  text-align:center!important;
+  color:#0f172a!important;
+  font-size:13.5px!important;
+  line-height:1.12!important;
+  font-weight:900!important;
+  overflow:hidden!important;
+}
+#view-page-2.page2-graphical #stage-flow-wrap .stage-card-divider{
+  display:block!important;
+  width:100%!important;
+  height:1px!important;
+  margin:0!important;
+  background:#dbe4ef!important;
+}
+#view-page-2.page2-graphical #stage-flow-wrap .stage-data-row{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  gap:10px!important;
+  margin:0 0 6px!important;
+  color:#083b7a!important;
+  font-weight:900!important;
+}
+#view-page-2.page2-graphical #stage-flow-wrap .stage-data-row .k{
+  font-size:10.3px!important;
+  line-height:1.05!important;
+  color:#0d3d86!important;
+  font-weight:900!important;
+  white-space:nowrap!important;
+}
+#view-page-2.page2-graphical #stage-flow-wrap .stage-data-row .v{
+  font-size:14px!important;
+  line-height:1.05!important;
+  color:#0f172a!important;
+  font-family:monospace!important;
+  font-weight:900!important;
+  text-align:right!important;
+  white-space:nowrap!important;
+}
+#view-page-2.page2-graphical #stage-flow-wrap .stage-data-row.coverage .v{
+  color:#0f766e!important;
+}
+#view-page-2.page2-graphical #stage-flow-wrap .stage-flow-detail{
+  display:grid!important;
+  grid-template-columns:1fr 1fr!important;
+  gap:10px!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  height:80px!important;
+  max-height:80px!important;
+  overflow:hidden!important;
+  align-items:start!important;
+}
+#view-page-2.page2-graphical #stage-flow-wrap .stage-flow-detail .flow-label{
+  display:block!important;
+  font-size:8.5px!important;
+  line-height:1!important;
+  margin:0 0 4px!important;
+  color:#31527a!important;
+  font-weight:900!important;
+  text-transform:none!important;
+}
+#view-page-2.page2-graphical #stage-flow-wrap .stage-flow-detail .flow-value{
+  display:block!important;
+  font-size:10px!important;
+  line-height:1.13!important;
+  color:#0f172a!important;
+  font-weight:900!important;
+  white-space:normal!important;
+  overflow:visible!important;
+  text-overflow:clip!important;
+  word-break:normal!important;
+  overflow-wrap:break-word!important;
+}
+body.view-mode-on #view-page-2.page2-graphical #stage-flow-wrap.stage-flow-wrap{
+  height:306px!important;
+  min-height:306px!important;
+  max-height:306px!important;
+  padding:25px 16px 20px!important;
+}
+body.view-mode-on #view-page-2.page2-graphical #stage-flow-wrap .stage-flow-one-row{
+  grid-auto-columns:260px!important;
+  height:252px!important;
+  gap:22px!important;
+}
+body.view-mode-on #view-page-2.page2-graphical #stage-flow-wrap .stage-flow-node{
+  width:260px!important;
+  min-width:260px!important;
+  height:252px!important;
+  min-height:252px!important;
+  max-height:252px!important;
+  padding:20px 14px 13px!important;
+  grid-template-rows:46px 1px 56px 1px 82px!important;
+}
+body.view-mode-on #view-page-2.page2-graphical .priority-graphic-card{
+  margin-top:10px!important;
+}
+@media(max-width:900px){
+  #view-page-2.page2-graphical #stage-flow-wrap .stage-flow-one-row{grid-auto-columns:235px!important;gap:18px!important}
+  #view-page-2.page2-graphical #stage-flow-wrap .stage-flow-node{width:235px!important;min-width:235px!important}
+}
+
+/* v71: real 3A fix. The earlier grid row math was wrong and clipped the bottom content.
+   This block keeps all text inside each card, removes scrollbar, reduces blank space, and preserves carousel. */
+#view-page-2.page2-graphical .stage-flow-card{
+  overflow:hidden!important;
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+}
+#view-page-2.page2-graphical .stage-flow-card .card-h{
+  height:42px!important;
+  min-height:42px!important;
+  max-height:42px!important;
+  padding:0 14px!important;
+  display:flex!important;
+  align-items:center!important;
+}
+#view-page-2.page2-graphical #stage-flow-wrap.stage-flow-wrap{
+  display:block!important;
+  width:100%!important;
+  height:262px!important;
+  min-height:262px!important;
+  max-height:262px!important;
+  padding:21px 16px 15px!important;
+  overflow-x:auto!important;
+  overflow-y:hidden!important;
+  box-sizing:border-box!important;
+  background:linear-gradient(180deg,#ffffff 0%,#fbfdff 100%)!important;
+  scrollbar-width:none!important;
+  -ms-overflow-style:none!important;
+}
+#view-page-2.page2-graphical #stage-flow-wrap.stage-flow-wrap::-webkit-scrollbar{
+  width:0!important;
+  height:0!important;
+  display:none!important;
+}
+#view-page-2.page2-graphical #stage-flow-wrap .stage-flow-one-row{
+  display:grid!important;
+  grid-auto-flow:column!important;
+  grid-template-columns:none!important;
+  grid-auto-columns:252px!important;
+  width:max-content!important;
+  min-width:max-content!important;
+  max-width:none!important;
+  height:226px!important;
+  gap:22px!important;
+  align-items:stretch!important;
+}
+#view-page-2.page2-graphical #stage-flow-wrap .stage-flow-node{
+  box-sizing:border-box!important;
+  position:relative!important;
+  width:252px!important;
+  min-width:252px!important;
+  height:226px!important;
+  min-height:226px!important;
+  max-height:226px!important;
+  overflow:hidden!important;
+  padding:18px 13px 12px!important;
+  display:grid!important;
+  grid-template-rows:40px 1px 20px 20px 1fr!important;
+  gap:7px!important;
+  align-content:start!important;
+  align-items:stretch!important;
+  justify-content:stretch!important;
+  text-align:left!important;
+  border-radius:13px!important;
+  border:2px solid #dbe4ef!important;
+  background:#fff!important;
+  box-shadow:0 5px 14px rgba(15,23,42,.075)!important;
+  transform:none!important;
+}
+#view-page-2.page2-graphical #stage-flow-wrap .stage-flow-node.normal{border-color:#16c95d!important;background:linear-gradient(180deg,#ffffff 0%,#f8fffb 100%)!important}
+#view-page-2.page2-graphical #stage-flow-wrap .stage-flow-node.warn{border-color:#f59e0b!important;background:linear-gradient(180deg,#ffffff 0%,#fffaf0 100%)!important}
+#view-page-2.page2-graphical #stage-flow-wrap .stage-flow-node.over{border-color:#ef4444!important;background:linear-gradient(180deg,#ffffff 0%,#fff8f8 100%)!important}
+#view-page-2.page2-graphical #stage-flow-wrap .stage-flow-node:not(:last-child)::after{
+  content:'➜'!important;
+  position:absolute!important;
+  right:-20px!important;
+  top:50%!important;
+  transform:translateY(-50%)!important;
+  font-size:24px!important;
+  line-height:1!important;
+  color:#3b82f6!important;
+  z-index:8!important;
+  pointer-events:none!important;
+}
+#view-page-2.page2-graphical #stage-flow-wrap .stage-seq{
+  display:flex!important;
+  position:absolute!important;
+  top:-11px!important;
+  left:50%!important;
+  transform:translateX(-50%)!important;
+  width:25px!important;
+  height:25px!important;
+  padding:0!important;
+  border-radius:999px!important;
+  background:#020617!important;
+  color:#fff!important;
+  border:2px solid #fff!important;
+  box-shadow:0 2px 7px rgba(15,23,42,.32)!important;
+  font-size:10px!important;
+  font-weight:900!important;
+  align-items:center!important;
+  justify-content:center!important;
+  z-index:10!important;
+}
+#view-page-2.page2-graphical #stage-flow-wrap .stage-name{
+  display:flex!important;
+  height:40px!important;
+  min-height:40px!important;
+  max-height:40px!important;
+  margin:0!important;
+  padding:0 8px!important;
+  align-items:center!important;
+  justify-content:center!important;
+  text-align:center!important;
+  color:#0f172a!important;
+  font-size:13.2px!important;
+  line-height:1.12!important;
+  font-weight:900!important;
+  overflow:hidden!important;
+}
+#view-page-2.page2-graphical #stage-flow-wrap .stage-card-divider{
+  display:block!important;
+  width:100%!important;
+  height:1px!important;
+  margin:0!important;
+  background:#dbe4ef!important;
+}
+#view-page-2.page2-graphical #stage-flow-wrap .stage-data-row{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  gap:8px!important;
+  min-height:20px!important;
+  height:20px!important;
+  max-height:20px!important;
+  margin:0!important;
+  padding:0!important;
+  color:#083b7a!important;
+  font-weight:900!important;
+}
+#view-page-2.page2-graphical #stage-flow-wrap .stage-data-row .k{
+  font-size:10px!important;
+  line-height:1!important;
+  color:#0d3d86!important;
+  font-weight:900!important;
+  white-space:nowrap!important;
+}
+#view-page-2.page2-graphical #stage-flow-wrap .stage-data-row .v{
+  font-size:13.2px!important;
+  line-height:1!important;
+  color:#0f172a!important;
+  font-family:monospace!important;
+  font-weight:900!important;
+  text-align:right!important;
+  white-space:nowrap!important;
+}
+#view-page-2.page2-graphical #stage-flow-wrap .stage-data-row.coverage .v{color:#0f766e!important}
+#view-page-2.page2-graphical #stage-flow-wrap .stage-flow-detail{
+  display:grid!important;
+  grid-template-columns:1fr 1fr!important;
+  gap:9px!important;
+  margin:2px 0 0!important;
+  padding:8px 0 0!important;
+  border-top:1px solid #dbe4ef!important;
+  height:auto!important;
+  max-height:none!important;
+  min-height:0!important;
+  overflow:hidden!important;
+  align-items:start!important;
+}
+#view-page-2.page2-graphical #stage-flow-wrap .stage-flow-detail > div{min-width:0!important;overflow:hidden!important}
+#view-page-2.page2-graphical #stage-flow-wrap .stage-flow-detail .flow-label{
+  display:block!important;
+  font-size:8px!important;
+  line-height:1!important;
+  margin:0 0 4px!important;
+  color:#31527a!important;
+  font-weight:900!important;
+}
+#view-page-2.page2-graphical #stage-flow-wrap .stage-flow-detail .flow-value{
+  display:-webkit-box!important;
+  -webkit-box-orient:vertical!important;
+  -webkit-line-clamp:2!important;
+  line-clamp:2!important;
+  font-size:9.5px!important;
+  line-height:1.14!important;
+  color:#0f172a!important;
+  font-weight:900!important;
+  white-space:normal!important;
+  overflow:hidden!important;
+  text-overflow:ellipsis!important;
+  word-break:normal!important;
+  overflow-wrap:break-word!important;
+}
+body.view-mode-on #view-page-2.page2-graphical #stage-flow-wrap.stage-flow-wrap{
+  height:252px!important;
+  min-height:252px!important;
+  max-height:252px!important;
+  padding:20px 15px 14px!important;
+}
+body.view-mode-on #view-page-2.page2-graphical #stage-flow-wrap .stage-flow-one-row{
+  grid-auto-columns:244px!important;
+  height:218px!important;
+  gap:21px!important;
+}
+body.view-mode-on #view-page-2.page2-graphical #stage-flow-wrap .stage-flow-node{
+  width:244px!important;
+  min-width:244px!important;
+  height:218px!important;
+  min-height:218px!important;
+  max-height:218px!important;
+  padding:17px 12px 11px!important;
+  grid-template-rows:38px 1px 19px 19px 1fr!important;
+  gap:6px!important;
+}
+body.view-mode-on #view-page-2.page2-graphical #stage-flow-wrap .stage-name{height:38px!important;min-height:38px!important;max-height:38px!important;font-size:12.7px!important}
+body.view-mode-on #view-page-2.page2-graphical #stage-flow-wrap .stage-data-row{height:19px!important;min-height:19px!important;max-height:19px!important}
+body.view-mode-on #view-page-2.page2-graphical #stage-flow-wrap .stage-data-row .k{font-size:9.5px!important}
+body.view-mode-on #view-page-2.page2-graphical #stage-flow-wrap .stage-data-row .v{font-size:12.6px!important}
+body.view-mode-on #view-page-2.page2-graphical #stage-flow-wrap .stage-flow-detail{gap:8px!important;padding-top:7px!important;margin-top:1px!important}
+body.view-mode-on #view-page-2.page2-graphical #stage-flow-wrap .stage-flow-detail .flow-label{font-size:7.8px!important;margin-bottom:3px!important}
+body.view-mode-on #view-page-2.page2-graphical #stage-flow-wrap .stage-flow-detail .flow-value{font-size:9.2px!important;line-height:1.12!important}
+body.view-mode-on #view-page-2.page2-graphical .priority-graphic-card{margin-top:8px!important}
+@media(max-width:900px){
+  #view-page-2.page2-graphical #stage-flow-wrap .stage-flow-one-row{grid-auto-columns:230px!important;gap:18px!important}
+  #view-page-2.page2-graphical #stage-flow-wrap .stage-flow-node{width:230px!important;min-width:230px!important}
+}
+
+/* v73: 3A sketch-style simple cards. Isolated classes only. */
+#view-page-2.page2-graphical .stage-flow-card{
+  overflow:hidden!important;
+}
+#view-page-2.page2-graphical #stage-flow-wrap.stage-flow-wrap{
+  height:218px!important;
+  min-height:218px!important;
+  max-height:218px!important;
+  overflow-x:auto!important;
+  overflow-y:hidden!important;
+  scrollbar-width:none!important;
+  -ms-overflow-style:none!important;
+  padding:24px 18px 18px!important;
+  background:linear-gradient(180deg,#ffffff,#fbfdff)!important;
+}
+#view-page-2.page2-graphical #stage-flow-wrap.stage-flow-wrap::-webkit-scrollbar{
+  width:0!important;
+  height:0!important;
+  display:none!important;
+}
+#view-page-2.page2-graphical .stage-v73-track{
+  display:flex!important;
+  width:max-content!important;
+  min-width:max-content!important;
+  gap:22px!important;
+  align-items:stretch!important;
+}
+#view-page-2.page2-graphical .stage-v73-card{
+  position:relative!important;
+  flex:0 0 calc((100vw - 118px) / 4)!important;
+  width:calc((100vw - 118px) / 4)!important;
+  min-width:275px!important;
+  max-width:390px!important;
+  height:162px!important;
+  min-height:162px!important;
+  max-height:162px!important;
+  box-sizing:border-box!important;
+  border:2px solid #22c55e!important;
+  border-radius:12px!important;
+  background:linear-gradient(180deg,#ffffff,#fbfffd)!important;
+  box-shadow:0 3px 10px rgba(15,23,42,.08)!important;
+  padding:25px 16px 14px!important;
+  cursor:pointer!important;
+  display:grid!important;
+  grid-template-rows:48px 1fr!important;
+  gap:8px!important;
+  overflow:visible!important;
+}
+#view-page-2.page2-graphical .stage-v73-card.warn{border-color:#f59e0b!important;background:linear-gradient(180deg,#fff,#fffaf0)!important}
+#view-page-2.page2-graphical .stage-v73-card.over{border-color:#ef4444!important;background:linear-gradient(180deg,#fff,#fff8f8)!important}
+#view-page-2.page2-graphical .stage-v73-card:not(:last-child)::after{
+  content:'➜'!important;
+  position:absolute!important;
+  right:-25px!important;
+  top:50%!important;
+  transform:translateY(-50%)!important;
+  color:#3b82f6!important;
+  font-size:22px!important;
+  font-weight:900!important;
+  z-index:5!important;
+}
+#view-page-2.page2-graphical .stage-v73-seq{
+  position:absolute!important;
+  top:-15px!important;
+  left:50%!important;
+  transform:translateX(-50%)!important;
+  width:28px!important;
+  height:28px!important;
+  border-radius:999px!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  background:#020617!important;
+  color:#fff!important;
+  border:2px solid #fff!important;
+  box-shadow:0 3px 9px rgba(15,23,42,.3)!important;
+  font-size:11px!important;
+  font-weight:900!important;
+  line-height:1!important;
+}
+#view-page-2.page2-graphical .stage-v73-name{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  text-align:center!important;
+  color:#0f172a!important;
+  font-size:15px!important;
+  line-height:1.12!important;
+  font-weight:900!important;
+  padding:0 6px!important;
+  border-bottom:1px solid #dbe4ef!important;
+  overflow:hidden!important;
+}
+#view-page-2.page2-graphical .stage-v73-body{
+  display:grid!important;
+  grid-template-columns:1fr 1fr!important;
+  gap:12px!important;
+  min-height:0!important;
+  overflow:hidden!important;
+}
+#view-page-2.page2-graphical .stage-v73-left,
+#view-page-2.page2-graphical .stage-v73-right{
+  display:grid!important;
+  grid-template-rows:1fr 1fr!important;
+  gap:5px!important;
+  min-width:0!important;
+  overflow:hidden!important;
+}
+#view-page-2.page2-graphical .stage-v73-left div,
+#view-page-2.page2-graphical .stage-v73-right div{
+  min-width:0!important;
+  overflow:hidden!important;
+}
+#view-page-2.page2-graphical .stage-v73-left span{
+  display:inline-block!important;
+  color:#0f3f7a!important;
+  font-weight:900!important;
+  font-size:11px!important;
+  min-width:82px!important;
+}
+#view-page-2.page2-graphical .stage-v73-left b{
+  float:right!important;
+  color:#0f172a!important;
+  font-weight:900!important;
+  font-family:monospace!important;
+  font-size:14px!important;
+}
+#view-page-2.page2-graphical .stage-v73-right .arrow{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:18px!important;
+  color:#1d4ed8!important;
+  font-size:15px!important;
+  font-weight:900!important;
+  margin-right:5px!important;
+}
+#view-page-2.page2-graphical .stage-v73-right b{
+  color:#0f172a!important;
+  font-size:11px!important;
+  line-height:1.12!important;
+  font-weight:900!important;
+  display:inline!important;
+  white-space:normal!important;
+  overflow:hidden!important;
+  text-overflow:ellipsis!important;
+}
+body.view-mode-on #view-page-2.page2-graphical #stage-flow-wrap.stage-flow-wrap{
+  height:210px!important;
+  min-height:210px!important;
+  max-height:210px!important;
+  padding:23px 18px 16px!important;
+}
+body.view-mode-on #view-page-2.page2-graphical .stage-v73-track{
+  gap:22px!important;
+}
+body.view-mode-on #view-page-2.page2-graphical .stage-v73-card{
+  flex-basis:calc((100vw - 118px) / 4)!important;
+  width:calc((100vw - 118px) / 4)!important;
+  height:158px!important;
+  min-height:158px!important;
+  max-height:158px!important;
+  padding:24px 15px 13px!important;
+}
+body.view-mode-on #view-page-2.page2-graphical .stage-v73-name{font-size:14.2px!important}
+body.view-mode-on #view-page-2.page2-graphical .stage-v73-left span{font-size:10.3px!important;min-width:78px!important}
+body.view-mode-on #view-page-2.page2-graphical .stage-v73-left b{font-size:13.2px!important}
+body.view-mode-on #view-page-2.page2-graphical .stage-v73-right b{font-size:10.3px!important}
+@media(max-width:900px){
+  #view-page-2.page2-graphical .stage-v73-card{flex-basis:260px!important;width:260px!important;min-width:260px!important}
+}
+
+/* v74: final compact fit for 3A sketch cards. Only isolated stage-v73 classes affected. */
+#view-page-2.page2-graphical .stage-flow-card{
+  overflow:hidden!important;
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+}
+#view-page-2.page2-graphical #stage-flow-wrap.stage-flow-wrap{
+  height:172px!important;
+  min-height:172px!important;
+  max-height:172px!important;
+  padding:22px 18px 12px!important;
+  overflow-x:auto!important;
+  overflow-y:hidden!important;
+  scrollbar-width:none!important;
+  -ms-overflow-style:none!important;
+  background:linear-gradient(180deg,#ffffff,#fbfdff)!important;
+}
+#view-page-2.page2-graphical #stage-flow-wrap.stage-flow-wrap::-webkit-scrollbar{
+  width:0!important;
+  height:0!important;
+  display:none!important;
+}
+#view-page-2.page2-graphical .stage-v73-track{
+  display:flex!important;
+  width:max-content!important;
+  min-width:max-content!important;
+  gap:22px!important;
+  align-items:flex-start!important;
+  height:138px!important;
+}
+#view-page-2.page2-graphical .stage-v73-card{
+  position:relative!important;
+  flex:0 0 var(--stage-v74-card-w, 330px)!important;
+  width:var(--stage-v74-card-w, 330px)!important;
+  min-width:var(--stage-v74-card-w, 330px)!important;
+  max-width:var(--stage-v74-card-w, 330px)!important;
+  height:132px!important;
+  min-height:132px!important;
+  max-height:132px!important;
+  box-sizing:border-box!important;
+  padding:19px 16px 11px!important;
+  display:grid!important;
+  grid-template-rows:38px 1fr!important;
+  gap:7px!important;
+  overflow:visible!important;
+  border-radius:11px!important;
+  border-width:2px!important;
+  box-shadow:0 3px 10px rgba(15,23,42,.08)!important;
+}
+#view-page-2.page2-graphical .stage-v73-card.normal{border-color:#22c55e!important;background:linear-gradient(180deg,#ffffff,#f7fffb)!important}
+#view-page-2.page2-graphical .stage-v73-card.warn{border-color:#f59e0b!important;background:linear-gradient(180deg,#ffffff,#fffaf0)!important}
+#view-page-2.page2-graphical .stage-v73-card.over{border-color:#ef4444!important;background:linear-gradient(180deg,#ffffff,#fff8f8)!important}
+#view-page-2.page2-graphical .stage-v73-seq{
+  top:-14px!important;
+  width:27px!important;
+  height:27px!important;
+  font-size:11px!important;
+  z-index:8!important;
+}
+#view-page-2.page2-graphical .stage-v73-name{
+  height:38px!important;
+  min-height:38px!important;
+  max-height:38px!important;
+  padding:0 8px!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  text-align:center!important;
+  border-bottom:1px solid #dbe4ef!important;
+  font-size:14.2px!important;
+  line-height:1.08!important;
+  font-weight:900!important;
+  color:#0f172a!important;
+  overflow:hidden!important;
+}
+#view-page-2.page2-graphical .stage-v73-body{
+  display:grid!important;
+  grid-template-columns:46% 54%!important;
+  gap:10px!important;
+  min-height:0!important;
+  max-height:58px!important;
+  overflow:hidden!important;
+}
+#view-page-2.page2-graphical .stage-v73-left,
+#view-page-2.page2-graphical .stage-v73-right{
+  display:grid!important;
+  grid-template-rows:1fr 1fr!important;
+  gap:4px!important;
+  min-width:0!important;
+  min-height:0!important;
+  overflow:hidden!important;
+}
+#view-page-2.page2-graphical .stage-v73-left div{
+  display:grid!important;
+  grid-template-columns:minmax(72px,1fr) auto!important;
+  align-items:center!important;
+  gap:8px!important;
+  min-width:0!important;
+  overflow:hidden!important;
+}
+#view-page-2.page2-graphical .stage-v73-left span{
+  min-width:0!important;
+  color:#0f3f7a!important;
+  font-size:10.4px!important;
+  line-height:1!important;
+  font-weight:900!important;
+  white-space:nowrap!important;
+  overflow:hidden!important;
+  text-overflow:ellipsis!important;
+}
+#view-page-2.page2-graphical .stage-v73-left b{
+  float:none!important;
+  color:#0f172a!important;
+  font-family:monospace!important;
+  font-size:13px!important;
+  line-height:1!important;
+  font-weight:900!important;
+  text-align:right!important;
+  white-space:nowrap!important;
+}
+#view-page-2.page2-graphical .stage-v73-right div{
+  display:grid!important;
+  grid-template-columns:18px 1fr!important;
+  align-items:center!important;
+  gap:5px!important;
+  min-width:0!important;
+  overflow:hidden!important;
+}
+#view-page-2.page2-graphical .stage-v73-right .arrow{
+  margin:0!important;
+  width:18px!important;
+  font-size:14px!important;
+  line-height:1!important;
+  color:#2563eb!important;
+  font-weight:900!important;
+  display:inline-flex!important;
+  justify-content:center!important;
+}
+#view-page-2.page2-graphical .stage-v73-right b{
+  display:block!important;
+  color:#0f172a!important;
+  font-size:10.2px!important;
+  line-height:1.1!important;
+  font-weight:900!important;
+  white-space:nowrap!important;
+  overflow:hidden!important;
+  text-overflow:ellipsis!important;
+}
+#view-page-2.page2-graphical .stage-v73-card:not(:last-child)::after{
+  right:-25px!important;
+  top:50%!important;
+  transform:translateY(-50%)!important;
+  font-size:21px!important;
+}
+body.view-mode-on #view-page-2.page2-graphical #stage-flow-wrap.stage-flow-wrap{
+  height:174px!important;
+  min-height:174px!important;
+  max-height:174px!important;
+  padding:22px 18px 12px!important;
+}
+body.view-mode-on #view-page-2.page2-graphical .stage-v73-track{
+  height:140px!important;
+  gap:22px!important;
+}
+body.view-mode-on #view-page-2.page2-graphical .stage-v73-card{
+  height:134px!important;
+  min-height:134px!important;
+  max-height:134px!important;
+  padding:19px 16px 11px!important;
+  grid-template-rows:39px 1fr!important;
+}
+body.view-mode-on #view-page-2.page2-graphical .stage-v73-name{font-size:14.4px!important;height:39px!important;min-height:39px!important;max-height:39px!important}
+body.view-mode-on #view-page-2.page2-graphical .stage-v73-left span{font-size:10.4px!important}
+body.view-mode-on #view-page-2.page2-graphical .stage-v73-left b{font-size:13.2px!important}
+body.view-mode-on #view-page-2.page2-graphical .stage-v73-right b{font-size:10.2px!important}
+@media(max-width:900px){
+  #view-page-2.page2-graphical .stage-v73-card{
+    flex-basis:240px!important;
+    width:240px!important;
+    min-width:240px!important;
+    max-width:240px!important;
+  }
+}
+
+
+
+/* --- 3D VIEW PAGE 1A CSS --- */
+
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap');
+
+    :root {
+      
+      
+      --node-bg: rgba(255, 255, 255, 0.9);
+      --node-border: rgba(99, 102, 241, 0.5);
+      
+      
+      --path-color: #cbd5e1;
+      
+      --color-main: #6366f1; /* Indigo */
+      --color-blue: #3b82f6; /* Blue */
+      --color-pink: #ec4899; /* Pink */
+      --color-orange: #f59e0b; /* Orange */
+      --color-teal: #14b8a6; /* Teal */
+      --color-green: #22c55e; /* Green */
+      --color-purple: #a855f7; /* Purple */
+    }
+
+    
+
+    .header {
+      position: absolute;
+      top: 20px;
+      left: 0;
+      width: 100%;
+      text-align: center;
+      z-index: 100;
+      pointer-events: none;
+    }
+
+    .header h1 {
+      margin: 0;
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      background: linear-gradient(90deg, #818cf8, #c084fc);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 20px rgba(99, 102, 241, 0.3);
+    }
+
+    /* 3D Scene Container */
+    .scene {
+      flex: 1;
+      position: relative;
+      perspective: 2000px;
+      cursor: grab;
+      overflow: hidden;
+    }
+
+    .scene:active {
+      cursor: grabbing;
+    }
+
+    .board {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 1600px;
+      height: 1800px;
+      transform-style: preserve-3d;
+      transform-origin: center center;
+      /* Initial isometric transform */
+      transform: translate(-50%, -50%) rotateX(60deg) rotateZ(-45deg) scale(0.65);
+      transition: transform 0.1s ease-out;
+      background-image: 
+        linear-gradient(var(--grid) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+      background-size: 50px 50px;
+      background-position: center center;
+      border: 1px solid rgba(0,0,0,0.05);
+      box-shadow: 0 0 100px rgba(99, 102, 241, 0.1) inset;
+    }
+
+    /* Nodes */
+    .node {
+      position: absolute;
+      width: 200px;
+      height: 110px;
+      transform-style: preserve-3d;
+      transform: translate(-50%, -50%);
+      transition: transform 0.3s ease;
+      cursor: pointer;
+    }
+
+    .node:hover {
+      transform: translate(-50%, -50%) translateZ(10px);
+    }
+
+    .cube-face {
+      position: absolute;
+      box-sizing: border-box;
+      border: 1px solid rgba(0, 0, 0, 0.05);
+    }
+
+    /* 3D Box Dimensions */
+    .cube-top {
+      width: 200px;
+      height: 110px;
+      background: #ffffff;
+      transform: rotateX(0deg) translateZ(40px);
+      padding: 15px;
+      border-radius: 8px;
+      border: 2px solid var(--node-border);
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      align-items: center;
+    }
+
+    .cube-bottom {
+      position: absolute;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.1);
+      box-shadow: 0 0 25px 15px rgba(0,0,0,0.1);
+      transform: translateZ(0px);
+      filter: blur(4px);
+      border: none;
+    }
+
+    .cube-front {
+      width: 200px;
+      height: 40px;
+      background: #f1f5f9;
+      transform-origin: top;
+      transform: rotateX(-90deg) translateZ(55px);
+    }
+
+    .cube-back {
+      width: 200px;
+      height: 40px;
+      background: #e2e8f0;
+      transform-origin: top;
+      transform: rotateX(90deg) translateZ(55px);
+    }
+
+    .cube-right {
+      width: 40px;
+      height: 110px;
+      background: #f8fafc;
+      transform-origin: left;
+      left: 200px;
+      transform: rotateY(90deg);
+    }
+
+    .cube-left {
+      width: 40px;
+      height: 110px;
+      background: #e2e8f0;
+      transform-origin: left;
+      left: 0;
+      transform: rotateY(90deg);
+    }
+
+    /* Node Components */
+    .node-badge {
+      position: absolute;
+      top: -14px;
+      left: -14px;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      color: white;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      transform: translateZ(1px);
+    }
+
+    .node-title {
+      font-size: 12px;
+      font-weight: 800;
+      text-align: center;
+      color: var(--text);
+      line-height: 1.2;
+      text-transform: uppercase;
+      margin-top: 5px;
+    }
+
+    .node-icon {
+      margin-top: auto;
+      display: flex;
+      justify-content: center;
+      width: 100%;
+    }
+
+    /* Special node sizing for Checker/Stone Bank */
+    .node.stone-bank {
+      width: 120px;
+    }
+
+    /* SVG Layer for Paths */
+    .paths {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      transform: translateZ(1px); /* Just slightly above board */
+    }
+
+    path.line {
+      fill: none;
+      stroke: var(--path-color);
+      stroke-width: 4;
+      stroke-linejoin: round;
+      stroke-linecap: round;
+      opacity: 0.9;
+      filter: drop-shadow(0px 2px 2px rgba(0,0,0,0.1));
+    }
+
+    .particle {
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      margin: -8px 0 0 -8px;
+      background: #fff;
+      border-radius: 4px; /* More geometric */
+      pointer-events: none;
+      transform-style: preserve-3d;
+      box-shadow: 0 0 20px 5px #fff;
+      z-index: 10;
+      /* Pyramid shape */
+      clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+      transform: translateZ(20px); /* Lift off the path */
+    }
+
+    .particle::after {
+      content: '';
+      position: absolute;
+      top: 2px; left: 2px; right: 2px; bottom: 2px;
+      background: inherit;
+      box-shadow: inherit;
+      transform: translateZ(10px) scale(0.6);
+      clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+    }
+
+    /* Controls */
+    .controls {
+      position: absolute;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 15px;
+      background: rgba(15, 23, 42, 0.8);
+      padding: 10px 20px;
+      border-radius: 30px;
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.1);
+      z-index: 100;
+    }
+
+    .btn {
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.3);
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn:hover {
+      background: rgba(255,255,255,0.2);
+      border-color: rgba(255,255,255,0.5);
+    }
+
+    .btn.active {
+      background: var(--color-main);
+      border-color: var(--color-main);
+    }
+
+  
+/* --- END 3D VIEW CSS --- */
+
+
+/* --- RESPONSIVE OVERRIDES --- */
+@media(max-width: 768px) {
+  #top-nav {
+    flex-wrap: wrap;
+    height: auto;
+    min-height: 52px;
+    padding: 10px 16px;
+    gap: 10px;
+  }
+  .nav-title { font-size: 13px; }
+  .nav-sub { display: none; }
+  .up-title { font-size: 22px; }
+  .header h1 { font-size: 1.5rem; }
+  .dh-title { font-size: 16px; }
+  .dept-card-grid { grid-template-columns: 1fr !important; }
+}
